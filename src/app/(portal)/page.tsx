@@ -40,6 +40,27 @@ export default async function Home() {
 
   return (
     <div className="space-y-5">
+      {announcements && announcements.length > 0 && (
+        <section className="card space-y-3">
+          <h2 className="flex items-center gap-2 font-bold text-lg">
+            <Icon name="megaphone" className="h-5 w-5 text-amber-600" /> הודעות
+          </h2>
+          <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
+            {(announcements as Announcement[]).map((a) => (
+              <div key={a.id} className="rounded-2xl bg-amber-50 px-4 py-3.5">
+                <div className="flex justify-between gap-2">
+                  <span className="font-bold">{a.title}</span>
+                  <span className="text-xs text-amber-800 bg-amber-100 rounded-full px-2 py-0.5 whitespace-nowrap h-fit">
+                    {a.station_id ? stationName.get(a.station_id) : "כל התחנות"}
+                  </span>
+                </div>
+                {a.body && <p className="text-sm text-gray-600 whitespace-pre-line mt-1">{a.body}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="card p-6 space-y-4">
         <div>
           <div className="text-sm text-gray-500">{dateLine}</div>
@@ -84,26 +105,6 @@ export default async function Home() {
         })}
       </section>
 
-      {announcements && announcements.length > 0 && (
-        <section className="card space-y-3">
-          <h2 className="flex items-center gap-2 font-bold text-lg">
-            <Icon name="megaphone" className="h-5 w-5 text-amber-600" /> הודעות
-          </h2>
-          <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
-            {(announcements as Announcement[]).map((a) => (
-              <div key={a.id} className="rounded-2xl bg-amber-50 px-4 py-3.5">
-                <div className="flex justify-between gap-2">
-                  <span className="font-bold">{a.title}</span>
-                  <span className="text-xs text-amber-800 bg-amber-100 rounded-full px-2 py-0.5 whitespace-nowrap h-fit">
-                    {a.station_id ? stationName.get(a.station_id) : "כל התחנות"}
-                  </span>
-                </div>
-                {a.body && <p className="text-sm text-gray-600 whitespace-pre-line mt-1">{a.body}</p>}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }
