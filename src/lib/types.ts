@@ -66,3 +66,14 @@ export type FinanceDocument = {
   emailed: boolean;
   created_at: string;
 };
+
+export type ShowRow = {
+  id: string;
+  station_id: string;
+  day: number; // 0 = Sunday
+  start_min: number;
+  duration_min: number;
+  name: string;
+  host: string;
+  color: string;
+};

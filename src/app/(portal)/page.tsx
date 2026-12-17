@@ -3,15 +3,14 @@ import Icon, { type IconName } from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { onAirNow, fmtTime, israelNow, DAYS, type WeekSchedule } from "@/lib/schedule";
-import seed from "@/data/schedule-seed.json";
-import type { Announcement, Station } from "@/lib/types";
+import type { Announcement, ShowRow, Station } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 const services: { href: string; title: string; text: string; cta: string; icon: IconName; tile: string; ready: boolean }[] = [
   { href: "/dayoff", title: "בקשת חופשה", text: "הגשה עם חתימה ומעקב אחרי האישורים", cta: "לבקשה חדשה", icon: "dayoff", tile: "bg-rose-100 text-rose-600", ready: true },
   { href: "/finance", title: "מסמכים לכספים", text: "טופס 101, אישורי מחלה וימי מילואים", cta: "לשליחת מסמך", icon: "finance", tile: "bg-green-100 text-green-700", ready: true },
-  { href: "/schedule", title: "לוח שידורים", text: "הלוח השבועי של 100FM, 91FM ו-89.1FM", cta: "ללוח", icon: "schedule", tile: "bg-indigo-100 text-indigo-700", ready: false },
+  { href: "/schedule", title: "לוח שידורים", text: "הלוח השבועי של 100FM, 91FM ו-89.1FM", cta: "ללוח", icon: "schedule", tile: "bg-indigo-100 text-indigo-700", ready: true },
 ];
 
 export default async function Home() {
@@ -19,7 +18,7 @@ export default async function Home() {
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 
-  const [{ data: announcements }, { data: station }, { data: stations }] = await Promise.all([
+  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }] = await Promise.all([
     supabase
       .from("announcements")
       .select("*")
@@ -28,10 +27,13 @@ export default async function Home() {
       .limit(2),
     supabase.from("stations").select("*").eq("id", me.station_id).single(),
     supabase.from("stations").select("*"),
+    supabase.from("shows").select("*").eq("station_id", me.station_id),
   ]);
   const stationName = new Map(((stations ?? []) as Station[]).map((s) => [s.id, s.name]));
 
-  const week = (seed as Record<string, WeekSchedule>)[me.station_id];
+  const week: WeekSchedule = Object.fromEntries(DAYS.map((d) => [d, [] as WeekSchedule[string]]));
+  for (const r of (showRows ?? []) as ShowRow[]) week[DAYS[r.day]].push({ start: r.start_min, duration: r.duration_min, name: r.name, host: r.host });
+  for (const d of DAYS) week[d].sort((a, b) => a.start - b.start);
   const show = week ? onAirNow(week) : null;
   const { day, minute } = israelNow();
   const next = week?.[day]?.find((s) => s.start > minute) ?? week?.[DAYS[(DAYS.indexOf(day as (typeof DAYS)[number]) + 1) % 7]]?.[0];

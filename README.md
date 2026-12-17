@@ -10,7 +10,7 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind
 - [x] Base: login with an emailed code, employee management, roles, home page announcements, "on air now"
 - [x] Day-off requests (manager → CEO approvals, signature, PDF, CEO Google Calendar)
 - [x] Documents to finance (101, sick days, reserve duty → 100 or 91/891 finance)
-- [ ] Drag-and-drop weekly schedule
+- [x] Drag-and-drop weekly schedule
 
 ## Setup
 
@@ -36,4 +36,4 @@ On Vercel, import the repository and set the same three environment variables.
 | `is_admin` | Manages employees and announcements |
 | `schedule_editor_stations` | Stations whose schedule this person may edit |
 
-`src/data/schedule-seed.json` holds the starting weekly schedules (from the EPG export); it moves into the database in the schedule step.
+The starting weekly schedules (from the stations' EPG export) are seeded by `supabase/migrations/0004_schedule.sql`.
