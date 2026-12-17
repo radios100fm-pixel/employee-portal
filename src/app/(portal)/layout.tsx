@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
@@ -6,15 +8,24 @@ import NavLink from "./NavLink";
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const me = await requireProfile();
+  // Station logo: public/logos/<station>.(svg|png|webp). Falls back to the radio icon.
+  const logo = ["svg", "png", "webp"]
+    .map((ext) => `/logos/${me.station_id}.${ext}`)
+    .find((f) => fs.existsSync(path.join(process.cwd(), "public", f)));
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
     <div className="min-h-screen">
       <header className="bg-gray-900 text-white">
         <div className="mx-auto max-w-6xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="h-[38px] w-[38px] rounded-xl bg-rose-600 flex items-center justify-center">
-              <Icon name="radio" />
-            </span>
+            {logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logo} alt="" className="h-10 w-auto max-w-[120px] object-contain" />
+            ) : (
+              <span className="h-[38px] w-[38px] rounded-xl bg-rose-600 flex items-center justify-center">
+                <Icon name="radio" />
+              </span>
+            )}
             <span>
               <span className="block font-extrabold text-lg leading-tight">פורטל העובדים</span>
               <span className="block text-xs text-gray-400">100FM · 91FM · 89.1FM</span>
