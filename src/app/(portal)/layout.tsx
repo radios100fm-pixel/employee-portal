@@ -1,8 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
+import { stationLogo } from "@/lib/logos";
 import { signOut } from "./actions";
 import NavLink from "./NavLink";
 
@@ -11,10 +10,7 @@ const RING: Record<string, string> = { "100fm": "#facc15", "91fm": "#3b82f6", "8
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const me = await requireProfile();
-  // Station logo: public/logos/<station>.(svg|png|webp). Falls back to the radio icon.
-  const logo = ["svg", "png", "webp"]
-    .map((ext) => `/logos/${me.station_id}.${ext}`)
-    .find((f) => fs.existsSync(path.join(process.cwd(), "public", f)));
+  const logo = stationLogo(me.station_id);
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
     <div className="min-h-screen">
@@ -39,6 +35,7 @@ export default async function PortalLayout({ children }: { children: React.React
           <nav className="flex flex-wrap gap-1">
             <NavLink href="/" icon="home">ראשי</NavLink>
             <NavLink href="/dayoff" icon="dayoff">חופשות</NavLink>
+            <NavLink href="/finance" icon="finance">מסמכים לכספים</NavLink>
             {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
             {me.is_admin && <NavLink href="/admin/announcements" icon="megaphone">הודעות</NavLink>}
           </nav>

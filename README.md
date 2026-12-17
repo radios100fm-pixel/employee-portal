@@ -9,7 +9,7 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind
 
 - [x] Base: login with an emailed code, employee management, roles, home page announcements, "on air now"
 - [x] Day-off requests (manager → CEO approvals, signature, PDF, CEO Google Calendar)
-- [ ] Documents to finance (101, sick days, reserve duty → 100 or 91/891 finance)
+- [x] Documents to finance (101, sick days, reserve duty → 100 or 91/891 finance)
 - [ ] Drag-and-drop weekly schedule
 
 ## Setup

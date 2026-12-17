@@ -50,3 +50,19 @@ export type DayoffRequest = {
   calendar_event_id: string | null;
   created_at: string;
 };
+
+export type FinanceDocType = "form101" | "sick" | "reserve";
+
+export type FinanceDocument = {
+  id: string;
+  employee_id: string;
+  station_id: string;
+  doc_type: FinanceDocType;
+  start_date: string | null;
+  end_date: string | null;
+  notes: string | null;
+  files: { path: string; name: string; size: number }[];
+  sent_to: string[];
+  emailed: boolean;
+  created_at: string;
+};
