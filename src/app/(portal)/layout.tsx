@@ -18,7 +18,7 @@ export default async function PortalLayout({ children }: { children: React.React
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
     <div className="min-h-screen">
-      <header className="bg-gray-900 text-white">
+      <header className="bg-gray-900 text-white print:hidden">
         <div className="mx-auto max-w-6xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5">
             {logo ? (
@@ -38,6 +38,7 @@ export default async function PortalLayout({ children }: { children: React.React
           </Link>
           <nav className="flex flex-wrap gap-1">
             <NavLink href="/" icon="home">ראשי</NavLink>
+            <NavLink href="/dayoff" icon="dayoff">חופשות</NavLink>
             {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
             {me.is_admin && <NavLink href="/admin/announcements" icon="megaphone">הודעות</NavLink>}
           </nav>

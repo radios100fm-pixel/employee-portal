@@ -9,7 +9,7 @@ import type { Announcement, Station } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 const services: { href: string; title: string; text: string; cta: string; icon: IconName; tile: string; ready: boolean }[] = [
-  { href: "/dayoff", title: "בקשת חופשה", text: "הגשה עם חתימה ומעקב אחרי האישורים", cta: "לבקשה חדשה", icon: "dayoff", tile: "bg-rose-100 text-rose-600", ready: false },
+  { href: "/dayoff", title: "בקשת חופשה", text: "הגשה עם חתימה ומעקב אחרי האישורים", cta: "לבקשה חדשה", icon: "dayoff", tile: "bg-rose-100 text-rose-600", ready: true },
   { href: "/finance", title: "מסמכים לכספים", text: "טופס 101, אישורי מחלה וימי מילואים", cta: "לשליחת מסמך", icon: "finance", tile: "bg-green-100 text-green-700", ready: false },
   { href: "/schedule", title: "לוח שידורים", text: "הלוח השבועי של 100FM, 91FM ו-89.1FM", cta: "ללוח", icon: "schedule", tile: "bg-indigo-100 text-indigo-700", ready: false },
 ];

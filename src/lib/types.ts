@@ -24,3 +24,29 @@ export type Announcement = {
   expires_on: string | null;
   created_at: string;
 };
+
+export type DayoffStatus = "pending_manager" | "pending_ceo" | "approved" | "rejected" | "cancelled";
+
+export type DayoffRequest = {
+  id: string;
+  employee_id: string;
+  station_id: string;
+  start_date: string;
+  end_date: string;
+  half_day: boolean;
+  days: number;
+  notes: string | null;
+  employee_signature: string;
+  status: DayoffStatus;
+  is_senior: boolean;
+  manager_id: string | null;
+  manager_signature: string | null;
+  manager_decided_at: string | null;
+  ceo_id: string | null;
+  ceo_signature: string | null;
+  ceo_decided_at: string | null;
+  rejected_by: string | null;
+  reject_reason: string | null;
+  calendar_event_id: string | null;
+  created_at: string;
+};
