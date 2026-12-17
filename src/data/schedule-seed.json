@@ -1,0 +1,1304 @@
+{
+ "100fm": {
+  "Sun": [
+   {
+    "start": 60,
+    "duration": 300,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "בוקר חדש",
+    "host": "שירה זהבי"
+   },
+   {
+    "start": 540,
+    "duration": 180,
+    "name": "אהבה פלוס",
+    "host": "ג'ני בלום"
+   },
+   {
+    "start": 720,
+    "duration": 180,
+    "name": "מנהרת הזמן",
+    "host": "ירון אשבל"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "VIP",
+    "host": "מושיקו שטרן"
+   },
+   {
+    "start": 1020,
+    "duration": 60,
+    "name": "TWILIGHT TIME",
+    "host": ""
+   },
+   {
+    "start": 1080,
+    "duration": 60,
+    "name": "VOICE OF PEACE",
+    "host": "מייק ברנדˎ טים שפרד וגיל קציר"
+   },
+   {
+    "start": 1140,
+    "duration": 120,
+    "name": "HAPPY HOUR",
+    "host": ""
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "WEEKEND VIBE",
+    "host": ""
+   },
+   {
+    "start": 1380,
+    "duration": 120,
+    "name": "WEEKEND VIBE MIX",
+    "host": ""
+   }
+  ],
+  "Mon": [
+   {
+    "start": 60,
+    "duration": 300,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "בוקר חדש",
+    "host": "שירה זהבי"
+   },
+   {
+    "start": 540,
+    "duration": 180,
+    "name": "אהבה פלוס",
+    "host": "ג'ני בלום"
+   },
+   {
+    "start": 720,
+    "duration": 180,
+    "name": "מנהרת הזמן",
+    "host": "ירון אשבל"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "VIP",
+    "host": "מושיקו שטרן"
+   },
+   {
+    "start": 1020,
+    "duration": 60,
+    "name": "TWILIGHT TIME",
+    "host": ""
+   },
+   {
+    "start": 1080,
+    "duration": 60,
+    "name": "VOICE OF PEACE",
+    "host": "מייק ברנדˎ טים שפרד וגיל קציר"
+   },
+   {
+    "start": 1140,
+    "duration": 120,
+    "name": "HAPPY HOUR",
+    "host": ""
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "WEEKEND VIBE",
+    "host": ""
+   },
+   {
+    "start": 1380,
+    "duration": 120,
+    "name": "WEEKEND VIBE MIX",
+    "host": ""
+   }
+  ],
+  "Tue": [
+   {
+    "start": 60,
+    "duration": 300,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "בוקר חדש",
+    "host": "שירה זהבי"
+   },
+   {
+    "start": 540,
+    "duration": 180,
+    "name": "אהבה פלוס",
+    "host": "ג'ני בלום"
+   },
+   {
+    "start": 720,
+    "duration": 180,
+    "name": "מנהרת הזמן",
+    "host": "ירון אשבל"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "VIP",
+    "host": "מושיקו שטרן"
+   },
+   {
+    "start": 1020,
+    "duration": 60,
+    "name": "TWILIGHT TIME",
+    "host": ""
+   },
+   {
+    "start": 1080,
+    "duration": 60,
+    "name": "VOICE OF PEACE",
+    "host": "מייק ברנדˎ טים שפרד וגיל קציר"
+   },
+   {
+    "start": 1140,
+    "duration": 120,
+    "name": "HAPPY HOUR",
+    "host": ""
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "WEEKEND VIBE",
+    "host": ""
+   },
+   {
+    "start": 1380,
+    "duration": 120,
+    "name": "WEEKEND VIBE MIX",
+    "host": ""
+   }
+  ],
+  "Wed": [
+   {
+    "start": 60,
+    "duration": 300,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "בוקר חדש",
+    "host": "שירה זהבי"
+   },
+   {
+    "start": 540,
+    "duration": 180,
+    "name": "אהבה פלוס",
+    "host": "ג'ני בלום"
+   },
+   {
+    "start": 720,
+    "duration": 180,
+    "name": "מנהרת הזמן",
+    "host": "ירון אשבל"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "VIP",
+    "host": "מושיקו שטרן"
+   },
+   {
+    "start": 1020,
+    "duration": 60,
+    "name": "TWILIGHT TIME",
+    "host": ""
+   },
+   {
+    "start": 1080,
+    "duration": 60,
+    "name": "VOICE OF PEACE",
+    "host": "מייק ברנדˎ טים שפרד וגיל קציר"
+   },
+   {
+    "start": 1140,
+    "duration": 120,
+    "name": "HAPPY HOUR",
+    "host": ""
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "WEEKEND VIBE",
+    "host": ""
+   },
+   {
+    "start": 1380,
+    "duration": 120,
+    "name": "WEEKEND VIBE MIX",
+    "host": ""
+   }
+  ],
+  "Thu": [
+   {
+    "start": 0,
+    "duration": 120,
+    "name": "WEEKEND VIBES MIX",
+    "host": ""
+   },
+   {
+    "start": 120,
+    "duration": 240,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "בוקר חדש",
+    "host": "שירה זהבי"
+   },
+   {
+    "start": 540,
+    "duration": 180,
+    "name": "אהבה פלוס",
+    "host": "ג'ני בלום"
+   },
+   {
+    "start": 720,
+    "duration": 180,
+    "name": "מנהרת הזמן",
+    "host": "ירון אשבל"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "RADIOS GOLD",
+    "host": ""
+   },
+   {
+    "start": 1020,
+    "duration": 60,
+    "name": "TWILIGHT TIME",
+    "host": "דוד בן בסט"
+   },
+   {
+    "start": 1080,
+    "duration": 60,
+    "name": "VOICE OF PEACE",
+    "host": "מייק ברנדˎ טים שפרד וגיל קציר"
+   },
+   {
+    "start": 1140,
+    "duration": 60,
+    "name": "מקשיבים לכם",
+    "host": "זליג רבינוביץ'"
+   },
+   {
+    "start": 1200,
+    "duration": 180,
+    "name": "באג 2000",
+    "host": "דניאל אלפנביין"
+   },
+   {
+    "start": 1380,
+    "duration": 60,
+    "name": "Clublife - Tiesto",
+    "host": ""
+   }
+  ],
+  "Fri": [
+   {
+    "start": 0,
+    "duration": 240,
+    "name": "WEEKEND VIBES MIX",
+    "host": ""
+   },
+   {
+    "start": 240,
+    "duration": 120,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 360,
+    "duration": 120,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "חותמים שבוע",
+    "host": "יורם מוקדי"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "הנבחרים",
+    "host": "דוד בן בסט"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "חולם בספרדית",
+    "host": "קיקה סמואל"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "RADIOS GOLD",
+    "host": ""
+   },
+   {
+    "start": 900,
+    "duration": 60,
+    "name": "כבוד העו\"ד- ייעוץ משפטי אישי",
+    "host": "עו\"ד ליאור טומשין"
+   },
+   {
+    "start": 960,
+    "duration": 240,
+    "name": "עברי לפני שבת",
+    "host": ""
+   },
+   {
+    "start": 1200,
+    "duration": 120,
+    "name": "HAPPY HOUR",
+    "host": ""
+   },
+   {
+    "start": 1320,
+    "duration": 120,
+    "name": "TOMER MAIZNER",
+    "host": ""
+   }
+  ],
+  "Sat": [
+   {
+    "start": 240,
+    "duration": 240,
+    "name": "NON STOP MUSIC",
+    "host": ""
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "אלה היו הימים",
+    "host": ""
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "אהבה לטינית",
+    "host": "קיקה סמואל"
+   },
+   {
+    "start": 720,
+    "duration": 540,
+    "name": "RADIOS GOLD",
+    "host": ""
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "TOP HITS",
+    "host": "אבי שמי"
+   },
+   {
+    "start": 1380,
+    "duration": 120,
+    "name": "תוכנית השידוכים",
+    "host": "איריס בראון"
+   }
+  ]
+ },
+ "91fm": {
+  "Mon": [
+   {
+    "start": 240,
+    "duration": 120,
+    "name": "ערב ים תיכוני – אליקו (ש.ח)",
+    "host": "אליקו"
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "אור ראשון",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 60,
+    "name": "קמים",
+    "host": "מיכל אסולין סלם"
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "מעירות את המדינה",
+    "host": "ליהיא גרינר ומעיין אשכנזי שריג"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "אהבה לנצח",
+    "host": "קרן מילוא"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "איזו מדינה",
+    "host": "עומרי לוי ואילן קובץ"
+   },
+   {
+    "start": 840,
+    "duration": 120,
+    "name": "אהבנו",
+    "host": "ארי שמאי"
+   },
+   {
+    "start": 960,
+    "duration": 120,
+    "name": "ערב ים תיכוני",
+    "host": "אליקו"
+   },
+   {
+    "start": 1080,
+    "duration": 120,
+    "name": "תכנית הספורט – בובה של לילה",
+    "host": ""
+   },
+   {
+    "start": 1200,
+    "duration": 120,
+    "name": "חם בשטח",
+    "host": "אייל וולקוביץ"
+   },
+   {
+    "start": 1320,
+    "duration": 360,
+    "name": "לילה ישראלי",
+    "host": "עופר וינשטיין"
+   }
+  ],
+  "Tue": [
+   {
+    "start": 240,
+    "duration": 120,
+    "name": "ערב ים תיכוני – אליקו (ש.ח)",
+    "host": "אליקו"
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "אור ראשון",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 60,
+    "name": "קמים",
+    "host": "מיכל אסולין סלם"
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "מעירות את המדינה",
+    "host": "ליהיא גרינר ומעיין אשכנזי שריג"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "אהבה לנצח",
+    "host": "קרן מילוא"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "איזו מדינה",
+    "host": "עומרי לוי ואילן קובץ"
+   },
+   {
+    "start": 840,
+    "duration": 120,
+    "name": "אהבנו",
+    "host": "ארי שמאי"
+   },
+   {
+    "start": 960,
+    "duration": 120,
+    "name": "ערב ים תיכוני",
+    "host": "אליקו"
+   },
+   {
+    "start": 1080,
+    "duration": 120,
+    "name": "תכנית הספורט – בובה של לילה",
+    "host": ""
+   },
+   {
+    "start": 1200,
+    "duration": 120,
+    "name": "חם בשטח",
+    "host": "אייל וולקוביץ"
+   },
+   {
+    "start": 1320,
+    "duration": 360,
+    "name": "לילה ישראלי",
+    "host": "עופר וינשטיין"
+   }
+  ],
+  "Wed": [
+   {
+    "start": 240,
+    "duration": 120,
+    "name": "ערב ים תיכוני – אליקו (ש.ח)",
+    "host": "אליקו"
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "אור ראשון",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 60,
+    "name": "קמים",
+    "host": "מיכל אסולין סלם"
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "מעירות את המדינה",
+    "host": "ליהיא גרינר ומעיין אשכנזי שריג"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "אהבה לנצח",
+    "host": "קרן מילוא"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "איזו מדינה",
+    "host": "עומרי לוי ואילן קובץ"
+   },
+   {
+    "start": 840,
+    "duration": 120,
+    "name": "אהבנו",
+    "host": "ארי שמאי"
+   },
+   {
+    "start": 960,
+    "duration": 120,
+    "name": "ערב ים תיכוני",
+    "host": "אליקו"
+   },
+   {
+    "start": 1080,
+    "duration": 120,
+    "name": "תכנית הספורט – בובה של לילה",
+    "host": ""
+   },
+   {
+    "start": 1200,
+    "duration": 120,
+    "name": "חם בשטח",
+    "host": "אייל וולקוביץ"
+   },
+   {
+    "start": 1320,
+    "duration": 360,
+    "name": "לילה ישראלי",
+    "host": "עופר וינשטיין"
+   }
+  ],
+  "Thu": [
+   {
+    "start": 240,
+    "duration": 120,
+    "name": "ערב ים תיכוני – אליקו (ש.ח)",
+    "host": "אליקו"
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "אור ראשון",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 60,
+    "name": "קמים",
+    "host": "מיכל אסולין סלם"
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "על הבוקר",
+    "host": ""
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "",
+    "host": ""
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "אופיר וחריש בחמישי",
+    "host": "אופיר לוי וליאור חריש"
+   },
+   {
+    "start": 840,
+    "duration": 120,
+    "name": "אהבנו",
+    "host": "ארי שמאי"
+   },
+   {
+    "start": 960,
+    "duration": 120,
+    "name": "ערב ים תיכוני",
+    "host": "אליקו"
+   },
+   {
+    "start": 1080,
+    "duration": 120,
+    "name": "תכנית הספורט – בובה של לילה",
+    "host": ""
+   },
+   {
+    "start": 1200,
+    "duration": 120,
+    "name": "חם בשטח",
+    "host": "אייל וולקוביץ"
+   },
+   {
+    "start": 1320,
+    "duration": 360,
+    "name": "לילה לא שקט",
+    "host": ""
+   }
+  ],
+  "Fri": [
+   {
+    "start": 360,
+    "duration": 180,
+    "name": "עברי מהלב",
+    "host": "עופר וינשטיין"
+   },
+   {
+    "start": 540,
+    "duration": 60,
+    "name": "ספר פתוח",
+    "host": "הרב חיים פוקס מיכאל שרבט"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "הנבחרים",
+    "host": "דוד בן בסט"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "קבלת שבת",
+    "host": "מיכאל שרבט"
+   },
+   {
+    "start": 840,
+    "duration": 120,
+    "name": "היכל התהילה",
+    "host": "בני דקל"
+   },
+   {
+    "start": 960,
+    "duration": 120,
+    "name": "שבת קלאסית",
+    "host": ""
+   },
+   {
+    "start": 1080,
+    "duration": 120,
+    "name": "עברי לפני שבת",
+    "host": "דוד בן בסט"
+   },
+   {
+    "start": 1200,
+    "duration": 600,
+    "name": "שבת ישראלית – קלאסיקה ים תיכונית",
+    "host": ""
+   }
+  ],
+  "Sat": [
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "לילה ישראלי",
+    "host": "עופר וינשטיין"
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "ילדודס",
+    "host": "חמי גדסי"
+   },
+   {
+    "start": 540,
+    "duration": 720,
+    "name": "שבת ישראלית – קלאסיקה ים תיכונית",
+    "host": ""
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "שיחה אישית",
+    "host": "איתן דנציג"
+   },
+   {
+    "start": 1380,
+    "duration": 420,
+    "name": "שבת ישראלית – קלאסיקה ים תיכונית",
+    "host": ""
+   }
+  ],
+  "Sun": [
+   {
+    "start": 240,
+    "duration": 120,
+    "name": "ערב ים תיכוני – אליקו (ש.ח)",
+    "host": "אליקו"
+   },
+   {
+    "start": 360,
+    "duration": 60,
+    "name": "אור ראשון",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 60,
+    "name": "קמים",
+    "host": "מיכל אסולין סלם"
+   },
+   {
+    "start": 480,
+    "duration": 120,
+    "name": "מעירות את המדינה",
+    "host": "ליהיא גרינר ומעיין אשכנזי שריג"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "אהבה לנצח",
+    "host": "קרן מילוא"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "איזו מדינה",
+    "host": "עומרי לוי ואילן קובץ"
+   },
+   {
+    "start": 840,
+    "duration": 120,
+    "name": "אהבנו",
+    "host": "ארי שמאי"
+   },
+   {
+    "start": 960,
+    "duration": 120,
+    "name": "ערב ים תיכוני",
+    "host": "אליקו"
+   },
+   {
+    "start": 1080,
+    "duration": 120,
+    "name": "תכנית הספורט – בובה של לילה",
+    "host": ""
+   },
+   {
+    "start": 1200,
+    "duration": 120,
+    "name": "חם בשטח",
+    "host": "אייל וולקוביץ"
+   },
+   {
+    "start": 1320,
+    "duration": 360,
+    "name": "לילה ישראלי",
+    "host": "עופר וינשטיין"
+   }
+  ]
+ },
+ "891fm": {
+  "Sun": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "Прогрев-Шоу",
+    "host": "Лена Семенова, Андрей Ежов, Кристина Кипнис"
+   },
+   {
+    "start": 540,
+    "duration": 60,
+    "name": "Колесо обозрения",
+    "host": "Павел Маргулян, Марк Кричевский"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "Время Романовой",
+    "host": "Яна Романова"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "ПМ",
+    "host": "Павел Маргулян"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "Без выгоды",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 900,
+    "duration": 60,
+    "name": "101-й км",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 960,
+    "duration": 60,
+    "name": "Снова Вергунова",
+    "host": "Екатерина Вергунова"
+   },
+   {
+    "start": 1020,
+    "duration": 180,
+    "name": "Шестая передача",
+    "host": "Алина Дарк"
+   },
+   {
+    "start": 1200,
+    "duration": 60,
+    "name": "Мужчины не плачут",
+    "host": "Владимир Савостов, Александр Солнцев"
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ],
+  "Mon": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "Прогрев-Шоу",
+    "host": "Лена Семенова, Андрей Ежов, Кристина Кипнис"
+   },
+   {
+    "start": 540,
+    "duration": 60,
+    "name": "Колесо обозрения",
+    "host": "Павел Маргулян, Марк Кричевский"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "Время Романовой",
+    "host": "Яна Романова"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "ПМ",
+    "host": "Павел Маргулян"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "Тема дня",
+    "host": "Марк Кричевский"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "Картина маслом",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 1020,
+    "duration": 120,
+    "name": "Шестая передача",
+    "host": "Алина Дарк"
+   },
+   {
+    "start": 1140,
+    "duration": 60,
+    "name": "Прямой ответ",
+    "host": "Марианна Беленькая"
+   },
+   {
+    "start": 1200,
+    "duration": 240,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ],
+  "Tue": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "Прогрев-Шоу",
+    "host": "Лена Семенова, Андрей Ежов, Кристина Кипнис"
+   },
+   {
+    "start": 540,
+    "duration": 60,
+    "name": "Колесо обозрения",
+    "host": "Павел Маргулян, Марк Кричевский"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "Время Романовой",
+    "host": "Яна Романова"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "ПМ",
+    "host": "Павел Маргулян"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "Вопрос ребром",
+    "host": "Марк Кричевский"
+   },
+   {
+    "start": 900,
+    "duration": 60,
+    "name": "101-й км",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 960,
+    "duration": 60,
+    "name": "Картина маслом",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 1020,
+    "duration": 180,
+    "name": "Шестая передача",
+    "host": "Алина Дарк"
+   },
+   {
+    "start": 1200,
+    "duration": 60,
+    "name": "Фафа-ляля",
+    "host": "Дмитрий Гершензон"
+   },
+   {
+    "start": 1260,
+    "duration": 120,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ],
+  "Wed": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "Прогрев-Шоу",
+    "host": "Лена Семенова, Андрей Ежов, Кристина Кипнис"
+   },
+   {
+    "start": 540,
+    "duration": 60,
+    "name": "Колесо обозрения",
+    "host": "Павел Маргулян, Марк Кричевский"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "Время Романовой",
+    "host": "Яна Романова"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "ПМ",
+    "host": "Павел Маргулян"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "Топ-спорт",
+    "host": "Марк Кричевский, Эли Швидлер"
+   },
+   {
+    "start": 900,
+    "duration": 60,
+    "name": "Картина маслом",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 960,
+    "duration": 60,
+    "name": "Гостиный двор",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 1020,
+    "duration": 180,
+    "name": "Шестая передача",
+    "host": "Алина Дарк"
+   },
+   {
+    "start": 1200,
+    "duration": 60,
+    "name": "Не по Фрейду",
+    "host": "Александр Солнцев, Владлена Прешель"
+   },
+   {
+    "start": 1260,
+    "duration": 180,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ],
+  "Thu": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 120,
+    "name": "Прогрев-Шоу",
+    "host": "Лена Семенова, Андрей Ежов, Кристина Кипнис"
+   },
+   {
+    "start": 540,
+    "duration": 60,
+    "name": "Ханин день",
+    "host": "Зеев Ханин, Марк Кричевский"
+   },
+   {
+    "start": 600,
+    "duration": 120,
+    "name": "Время Романовой",
+    "host": "Яна Романова"
+   },
+   {
+    "start": 720,
+    "duration": 120,
+    "name": "ПМ",
+    "host": "Павел Маргулян"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "Детали",
+    "host": "Марк Кричевский, Марианна Беленькая"
+   },
+   {
+    "start": 900,
+    "duration": 60,
+    "name": "101-й км",
+    "host": "Влад Зерницкий"
+   },
+   {
+    "start": 960,
+    "duration": 60,
+    "name": "Снова Вергунова",
+    "host": "Екатерина Вергунова"
+   },
+   {
+    "start": 1020,
+    "duration": 160,
+    "name": "Хит-парад",
+    "host": "Милан Левитин"
+   },
+   {
+    "start": 1140,
+    "duration": 60,
+    "name": "Прямой ответ",
+    "host": "Марианна Беленькая"
+   },
+   {
+    "start": 1200,
+    "duration": 60,
+    "name": "До и после любви",
+    "host": "Инесса Лефи, Владлена Прешель"
+   },
+   {
+    "start": 1260,
+    "duration": 180,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ],
+  "Fri": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 420,
+    "duration": 180,
+    "name": "Савино утро",
+    "host": "Владимир Савостов"
+   },
+   {
+    "start": 600,
+    "duration": 60,
+    "name": "Персона грата",
+    "host": "Марк Кричевский"
+   },
+   {
+    "start": 660,
+    "duration": 180,
+    "name": "Идеальный выходной",
+    "host": "Аня Розина"
+   },
+   {
+    "start": 840,
+    "duration": 60,
+    "name": "Музыкальная чайхана",
+    "host": "Эмануэль Сулейманов"
+   },
+   {
+    "start": 900,
+    "duration": 120,
+    "name": "Город Диско",
+    "host": "Игорь Красковский, Игорь Рубин"
+   },
+   {
+    "start": 1020,
+    "duration": 180,
+    "name": "Вечер.сом",
+    "host": "Андрей Смертенко"
+   },
+   {
+    "start": 1200,
+    "duration": 240,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ],
+  "Sat": [
+   {
+    "start": 0,
+    "duration": 420,
+    "name": "Музыкальное вещание",
+    "host": ""
+   },
+   {
+    "start": 480,
+    "duration": 300,
+    "name": "Субботнее утро",
+    "host": "Алина Дарк, Саша Солнцев"
+   },
+   {
+    "start": 780,
+    "duration": 120,
+    "name": "В нерабочий полдень",
+    "host": "Алина Дарк, Александр Солнцев"
+   },
+   {
+    "start": 900,
+    "duration": 300,
+    "name": "Шавуа тов",
+    "host": "Владимир Савостов, Андрей Оренштейн"
+   },
+   {
+    "start": 1200,
+    "duration": 240,
+    "name": "Музыкальное вещание",
+    "host": ""
+   }
+  ]
+ }
+}

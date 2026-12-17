@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# פורטל העובדים · 100FM / 91FM / 89.1FM
 
-## Getting Started
+Employee portal for the three stations: day-off requests, documents to finance, weekly schedules.
+Hebrew, right-to-left, mobile first.
 
-First, run the development server:
+Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind · hosted on Vercel.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Status
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- [x] Base: login with an emailed code, employee management, roles, home page announcements, "on air now"
+- [ ] Day-off requests (manager → CEO approvals, signature, PDF, CEO Google Calendar)
+- [ ] Documents to finance (101, sick days, reserve duty → 100 or 91/891 finance)
+- [ ] Drag-and-drop weekly schedule
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Supabase project (region: EU). In **SQL editor**, run every file in `supabase/migrations/` in order.
+2. **Authentication → Email templates → Magic link**: make the body show the code, e.g.
+   `<h2>קוד הכניסה שלך לפורטל</h2><p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p>`
+3. **Authentication → Sign in / Providers**: turn off "Allow new users to sign up" (only admins add employees).
+4. Copy `.env.example` to `.env.local` and fill in the three keys from **Project settings → API**.
+5. Create the first admin:
+   `node --env-file=.env.local scripts/create-admin.mjs you@100fm.co.il "Full Name" 100fm`
+6. `npm install && npm run dev`, open http://localhost:3000, log in, add employees under **עובדים**.
 
-## Learn More
+On Vercel, import the repository and set the same three environment variables.
 
-To learn more about Next.js, take a look at the following resources:
+## Roles
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Flag | Meaning |
+|---|---|
+| `manager_id` | Direct boss, first approver of day-off requests |
+| `is_senior` | Senior management: day-off goes straight to the CEO |
+| `is_ceo` | Final approver (only one) |
+| `is_finance` | Read-only access to day-off records and finance documents |
+| `is_admin` | Manages employees and announcements |
+| `schedule_editor_stations` | Stations whose schedule this person may edit |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/data/schedule-seed.json` holds the starting weekly schedules (from the EPG export); it moves into the database in the schedule step.
