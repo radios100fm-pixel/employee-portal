@@ -40,30 +40,26 @@ export default async function Home() {
 
   return (
     <div className="space-y-5">
-      <section className="flex flex-wrap gap-4">
-        <div className="card flex-[2_1_420px] p-6">
+      <section className="card p-6 space-y-4">
+        <div>
           <div className="text-sm text-gray-500">{dateLine}</div>
           <h1 className="text-3xl font-extrabold mt-0.5">שלום {me.full_name.split(" ")[0]}</h1>
           <div className="text-gray-500">{(station as Station | null)?.name}</div>
         </div>
         {show && (
-          <div className="flex-[1_1_300px] rounded-[20px] bg-gray-900 text-white p-6 flex flex-col gap-2.5">
-            <div className="flex items-center gap-2 text-sm font-semibold text-rose-300">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-rose-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500" />
-              </span>
-              עכשיו בשידור · {(station as Station | null)?.name}
-            </div>
-            <div className="text-2xl font-extrabold">{show.name || "ללא שם"}</div>
-            {show.host && <div className="text-gray-300">{show.host}</div>}
-            <div className="h-1.5 rounded-full bg-gray-700 overflow-hidden">
-              <div className="h-full bg-rose-500" style={{ width: `${progress}%` }} />
-            </div>
-            <div className="flex justify-between text-sm text-gray-400" dir="ltr">
-              <span>{fmtTime(show.start)}</span><span>{fmtTime(show.start + show.duration)}</span>
-            </div>
-            {next && <div className="text-sm text-gray-400">הבא: {next.name} · {fmtTime(next.start)}</div>}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-gray-900 text-white px-3 py-2 text-sm">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-rose-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500" />
+            </span>
+            <span className="font-semibold text-rose-300">בשידור</span>
+            <span className="font-bold">{show.name || "ללא שם"}</span>
+            {show.host && <span className="text-gray-300">{show.host}</span>}
+            <span className="flex-[1_1_60px] h-1 rounded-full bg-gray-700 overflow-hidden">
+              <span className="block h-full bg-rose-500" style={{ width: `${progress}%` }} />
+            </span>
+            <span className="text-gray-400" dir="ltr">{fmtTime(show.start)}–{fmtTime(show.start + show.duration)}</span>
+            {next && <span className="text-gray-400">· הבא: {next.name} {fmtTime(next.start)}</span>}
           </div>
         )}
       </section>
