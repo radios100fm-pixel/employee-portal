@@ -6,6 +6,9 @@ import { requireProfile } from "@/lib/session";
 import { signOut } from "./actions";
 import NavLink from "./NavLink";
 
+// Ring colour around each station's logo in the header.
+const RING: Record<string, string> = { "100fm": "#facc15", "91fm": "#3b82f6", "891fm": "#c084fc" };
+
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const me = await requireProfile();
   // Station logo: public/logos/<station>.(svg|png|webp). Falls back to the radio icon.
@@ -19,8 +22,10 @@ export default async function PortalLayout({ children }: { children: React.React
         <div className="mx-auto max-w-6xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5">
             {logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo} alt="" className="h-10 w-auto max-w-[120px] object-contain" />
+              <span className="logo-wrap" style={{ "--ring": RING[me.station_id] ?? "#f43f5e" } as React.CSSProperties}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={logo} alt="" />
+              </span>
             ) : (
               <span className="h-[38px] w-[38px] rounded-xl bg-rose-600 flex items-center justify-center">
                 <Icon name="radio" />

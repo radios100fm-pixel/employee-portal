@@ -26,3 +26,19 @@ body {
     @apply rounded-[20px] border border-gray-200 bg-white p-5;
   }
 }
+
+/* Header station logo: broadcast rings + pop-in, in the station's colour (--ring) */
+.logo-wrap { position: relative; width: 46px; height: 46px; flex: none; display: flex; align-items: center; justify-content: center; }
+.logo-wrap::before, .logo-wrap::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 999px; border: 2px solid var(--ring);
+  opacity: 0; animation: logo-ring 2.6s ease-out infinite;
+}
+.logo-wrap::after { animation-delay: 1.3s; }
+.logo-wrap img {
+  position: relative; width: 46px; height: 46px; object-fit: contain;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); animation: logo-pop .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+a:hover .logo-wrap img { transform: rotate(-8deg) scale(1.08); }
+@keyframes logo-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes logo-pop { from { transform: scale(.6) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .logo-wrap::before, .logo-wrap::after, .logo-wrap img { animation: none; } }
