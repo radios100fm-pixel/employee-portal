@@ -1,24 +1,43 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
 import { signOut } from "./actions";
+import NavLink from "./NavLink";
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const me = await requireProfile();
+  const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
     <div className="min-h-screen">
-      <header className="bg-white border-b border-slate-200">
-        <div className="mx-auto max-w-5xl px-4 h-14 flex items-center justify-between gap-4">
-          <Link href="/" className="font-bold text-lg text-rose-600">פורטל העובדים</Link>
-          <nav className="flex items-center gap-4 text-sm">
-            {me.is_admin && <Link href="/admin/employees" className="hover:text-rose-600">עובדים</Link>}
-            {me.is_admin && <Link href="/admin/announcements" className="hover:text-rose-600">הודעות</Link>}
-            <form action={signOut}>
-              <button className="text-slate-500 hover:text-slate-900">יציאה</button>
-            </form>
+      <header className="bg-gray-900 text-white">
+        <div className="mx-auto max-w-6xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="h-[38px] w-[38px] rounded-xl bg-rose-600 flex items-center justify-center">
+              <Icon name="radio" />
+            </span>
+            <span>
+              <span className="block font-extrabold text-lg leading-tight">פורטל העובדים</span>
+              <span className="block text-xs text-gray-400">100FM · 91FM · 89.1FM</span>
+            </span>
+          </Link>
+          <nav className="flex flex-wrap gap-1">
+            <NavLink href="/" icon="home">ראשי</NavLink>
+            {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
+            {me.is_admin && <NavLink href="/admin/announcements" icon="megaphone">הודעות</NavLink>}
           </nav>
+          <div className="flex items-center gap-2">
+            <span className="h-9 w-9 rounded-full bg-rose-300 text-rose-900 font-bold text-sm flex items-center justify-center" title={me.full_name}>
+              {initials}
+            </span>
+            <form action={signOut}>
+              <button aria-label="יציאה" className="h-10 w-10 flex items-center justify-center rounded-lg text-gray-300 hover:bg-white/10">
+                <Icon name="logout" />
+              </button>
+            </form>
+          </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl p-4">{children}</main>
+      <main className="mx-auto max-w-6xl p-4 sm:p-6">{children}</main>
     </div>
   );
 }

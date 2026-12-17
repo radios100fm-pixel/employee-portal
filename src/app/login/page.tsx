@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
+import Icon from "@/components/Icon";
 
 function LoginForm() {
   const router = useRouter();
@@ -51,8 +52,11 @@ function LoginForm() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-slate-50">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <main className="min-h-screen flex items-center justify-center p-4 bg-gray-900">
+      <div className="w-full max-w-sm bg-white rounded-3xl p-7">
+        <div className="mx-auto mb-4 h-14 w-14 rounded-2xl bg-rose-600 text-white flex items-center justify-center">
+          <Icon name="radio" className="h-7 w-7" />
+        </div>
         <h1 className="text-2xl font-bold text-center mb-1">פורטל העובדים</h1>
         <p className="text-center text-slate-500 mb-6 text-sm">100FM · 91FM · 89.1FM</p>
 
