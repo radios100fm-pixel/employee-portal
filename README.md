@@ -12,18 +12,25 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind
 - [x] Documents to finance (101, sick days, reserve duty → 100 or 91/891 finance)
 - [x] Drag-and-drop weekly schedule
 
-## Setup
+## Setup (go live)
 
-1. Create a Supabase project (region: EU). In **SQL editor**, run every file in `supabase/migrations/` in order.
-2. **Authentication → Email templates → Magic link**: make the body show the code, e.g.
-   `<h2>קוד הכניסה שלך לפורטל</h2><p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p>`
-3. **Authentication → Sign in / Providers**: turn off "Allow new users to sign up" (only admins add employees).
-4. Copy `.env.example` to `.env.local` and fill in the three keys from **Project settings → API**.
-5. Create the first admin:
-   `node --env-file=.env.local scripts/create-admin.mjs you@100fm.co.il "Full Name" 100fm`
-6. `npm install && npm run dev`, open http://localhost:3000, log in, add employees under **עובדים**.
+1. **Supabase** (supabase.com, free plan, region EU Central). New project.
+   - **SQL editor**: run the files in `supabase/migrations/` in order (or the combined `setup.sql`).
+   - **Authentication → Sign in / Providers → Email**: turn off "Allow new users to sign up".
+   - **Authentication → Email templates → Magic link**: put the code in the body, e.g.
+     `<h2>קוד הכניסה שלך לפורטל</h2><p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p>`
+   - **Authentication → SMTP settings**: use the same SMTP as below, so login codes come from the company address.
+2. **Email (SMTP)**: a mailbox for the portal (e.g. a Gmail/Workspace account with 2-step verification and an
+   app password). Fills `SMTP_*` and `MAIL_FROM`.
+3. **Vercel** (vercel.com, free plan): import this GitHub repository and add every variable from `.env.example`.
+   `APP_URL` is the Vercel address (or your own domain later).
+4. **First admin**: `node --env-file=.env.local scripts/create-admin.mjs you@100fm.co.il "Full Name" 100fm`,
+   then log in and add everyone under **עובדים**.
+5. **CEO calendar (optional, can be later)**: Google Cloud → new project → enable Calendar API → service account →
+   JSON key (`GOOGLE_SERVICE_ACCOUNT_*`). The CEO shares their calendar with the service account email,
+   "Make changes to events". `CEO_CALENDAR_ID` is the CEO's calendar address.
 
-On Vercel, import the repository and set the same three environment variables.
+Local development: `npm install`, fill `.env.local`, `npm run dev`.
 
 ## Roles
 
