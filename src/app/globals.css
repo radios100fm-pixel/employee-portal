@@ -50,3 +50,12 @@ a:hover .logo-wrap img { transform: rotate(-8deg) scale(1.08); }
   100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .confetti { animation: none; top: 30%; opacity: .5; } }
+
+/* Printing for the personal file: A4, one form per page */
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff; }
+  .sheet { break-after: page; }
+  .sheet:last-of-type { break-after: auto; }
+  .no-print { display: none !important; }
+}

@@ -53,7 +53,7 @@ export default async function AllFinanceDocs({ searchParams }: { searchParams: P
       <div className="card p-0 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 text-gray-500 text-right">
-            <tr><th className="p-3 font-medium">נשלח</th><th className="p-3 font-medium">עובד/ת</th><th className="p-3 font-medium">תחנה</th><th className="p-3 font-medium">סוג</th><th className="p-3 font-medium">תאריכים</th><th className="p-3 font-medium">קבצים</th></tr>
+            <tr><th className="p-3 font-medium">נשלח</th><th className="p-3 font-medium">עובד/ת</th><th className="p-3 font-medium">תחנה</th><th className="p-3 font-medium">סוג</th><th className="p-3 font-medium">תאריכים</th><th className="p-3 font-medium">קבצים</th><th className="p-3"></th></tr>
           </thead>
           <tbody>
             {docs.map((d) => (
@@ -68,9 +68,10 @@ export default async function AllFinanceDocs({ searchParams }: { searchParams: P
                     <a key={f.path} href={url.get(f.path) ?? undefined} target="_blank" rel="noreferrer" className="block text-rose-700 hover:underline truncate max-w-56">{f.name}</a>
                   ))}
                 </td>
+                <td className="p-3"><Link href={`/finance/${d.id}/print`} target="_blank" className="text-rose-700 hover:underline whitespace-nowrap">הדפסה</Link></td>
               </tr>
             ))}
-            {docs.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-gray-500">אין מסמכים</td></tr>}
+            {docs.length === 0 && <tr><td colSpan={7} className="p-6 text-center text-gray-500">אין מסמכים</td></tr>}
           </tbody>
         </table>
       </div>

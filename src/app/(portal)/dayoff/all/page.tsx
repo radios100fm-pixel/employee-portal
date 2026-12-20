@@ -57,7 +57,7 @@ export default async function AllDayoffs({ searchParams }: {
       <div className="card p-0 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 text-gray-500 text-right">
-            <tr><th className="p-3 font-medium">עובד/ת</th><th className="p-3 font-medium">תחנה</th><th className="p-3 font-medium">תאריכים</th><th className="p-3 font-medium">ימים</th><th className="p-3 font-medium">סטטוס</th></tr>
+            <tr><th className="p-3 font-medium">עובד/ת</th><th className="p-3 font-medium">תחנה</th><th className="p-3 font-medium">תאריכים</th><th className="p-3 font-medium">ימים</th><th className="p-3 font-medium">סטטוס</th><th className="p-3"></th></tr>
           </thead>
           <tbody>
             {rows.map((r) => (
@@ -67,9 +67,10 @@ export default async function AllDayoffs({ searchParams }: {
                 <td className="p-3">{fmtRange(r)}</td>
                 <td className="p-3">{fmtDays(Number(r.days))}</td>
                 <td className="p-3"><span className={`text-xs font-semibold rounded-full px-2.5 py-1 ${STATUS[r.status].cls}`}>{STATUS[r.status].label}</span></td>
+                <td className="p-3">{r.status === "approved" && <Link href={`/dayoff/${r.id}/print`} target="_blank" className="text-rose-700 hover:underline whitespace-nowrap">הדפסה</Link>}</td>
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-gray-500">אין בקשות בחודש הזה</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-gray-500">אין בקשות בחודש הזה</td></tr>}
           </tbody>
         </table>
       </div>

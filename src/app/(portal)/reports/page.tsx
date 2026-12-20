@@ -52,6 +52,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                 </div>
               </div>
               <div className="flex gap-2">
+                <a href={`/reports/print?month=${month}&group=${group}`} target="_blank" className="btn-secondary">הדפסת כל הטפסים</a>
                 <a href={`/reports/csv?month=${month}&group=${group}`} className="btn-secondary">הורדה ל-Excel</a>
                 <form action={sendReportNow}>
                   <input type="hidden" name="month" value={month} />
