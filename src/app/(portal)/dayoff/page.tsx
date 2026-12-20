@@ -28,11 +28,16 @@ export default async function DayoffPage() {
   const toApprove = (pending ?? []) as DayoffRequest[];
   const ceoName = ((people ?? []) as Profile[]).find((p) => p.is_ceo)?.full_name ?? "המנכ״ל";
 
+  const myStation = ((stations ?? []) as Station[]).find((s) => s.id === me.station_id);
   const route = me.is_ceo
     ? "כמנכ״ל, הבקשה מאושרת אוטומטית."
-    : me.is_senior || !me.manager_id
-      ? `יעבור לאישור: ${ceoName}`
-      : `יעבור לאישור: ${name.get(me.manager_id) ?? "המנהל/ת הישיר/ה"} ← ${ceoName}`;
+    : myStation?.approval_mode === "none"
+      ? "לא נדרש אישור. החופשה נרשמת ונשלחת להנהלת החשבונות."
+      : myStation?.approval_mode === "single"
+        ? `יעבור לאישור: ${(myStation.approver_id && myStation.approver_id !== me.id && name.get(myStation.approver_id)) || ceoName}`
+        : me.is_senior || !me.manager_id
+          ? `יעבור לאישור: ${ceoName}`
+          : `יעבור לאישור: ${name.get(me.manager_id) ?? "המנהל/ת הישיר/ה"} ← ${ceoName}`;
 
   const seeAll = me.is_ceo || me.is_finance || me.is_admin;
 

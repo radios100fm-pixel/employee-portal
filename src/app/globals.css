@@ -42,3 +42,11 @@ a:hover .logo-wrap img { transform: rotate(-8deg) scale(1.08); }
 @keyframes logo-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
 @keyframes logo-pop { from { transform: scale(.6) rotate(-20deg); } }
 @media (prefers-reduced-motion: reduce) { .logo-wrap::before, .logo-wrap::after, .logo-wrap img { animation: none; } }
+
+/* Birthday confetti */
+.confetti { animation: confetti-fall linear infinite; opacity: .9; }
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(260px) rotate(540deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .confetti { animation: none; top: 30%; opacity: .5; } }

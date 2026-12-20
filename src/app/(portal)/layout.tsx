@@ -37,8 +37,10 @@ export default async function PortalLayout({ children }: { children: React.React
             <NavLink href="/dayoff" icon="dayoff">חופשות</NavLink>
             <NavLink href="/finance" icon="finance">מסמכים לכספים</NavLink>
             <NavLink href="/schedule" icon="schedule">לוח שידורים</NavLink>
+            {(me.is_finance || me.is_admin) && <NavLink href="/reports" icon="finance">דוח חודשי</NavLink>}
             {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
             {me.is_admin && <NavLink href="/admin/announcements" icon="megaphone">הודעות</NavLink>}
+            {me.is_admin && <NavLink href="/admin/stations" icon="radio">תחנות</NavLink>}
           </nav>
           <div className="flex items-center gap-2">
             <span className="h-9 w-9 rounded-full bg-rose-300 text-rose-900 font-bold text-sm flex items-center justify-center" title={me.full_name}>

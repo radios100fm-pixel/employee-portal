@@ -1,9 +1,11 @@
 import Link from "next/link";
 import Icon, { type IconName } from "@/components/Icon";
+import BirthdayBanner from "@/components/BirthdayBanner";
+import { isBirthdayToday } from "@/lib/birthday";
 import { requireProfile } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { onAirNow, fmtTime, israelNow, DAYS, type WeekSchedule } from "@/lib/schedule";
-import type { Announcement, ShowRow, Station } from "@/lib/types";
+import type { Announcement, Profile, ShowRow, Station } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +20,7 @@ export default async function Home() {
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 
-  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }] = await Promise.all([
+  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }, { data: colleagues }] = await Promise.all([
     supabase
       .from("announcements")
       .select("*")
@@ -28,7 +30,11 @@ export default async function Home() {
     supabase.from("stations").select("*").eq("id", me.station_id).single(),
     supabase.from("stations").select("*"),
     supabase.from("shows").select("*").eq("station_id", me.station_id),
+    supabase.from("profiles").select("id, full_name, birthday").eq("station_id", me.station_id).eq("active", true).not("birthday", "is", null),
   ]);
+  const myBirthday = isBirthdayToday(me.birthday);
+  const celebrating = ((colleagues ?? []) as Pick<Profile, "id" | "full_name" | "birthday">[])
+    .filter((p) => p.id !== me.id && isBirthdayToday(p.birthday));
   const stationName = new Map(((stations ?? []) as Station[]).map((s) => [s.id, s.name]));
 
   const week: WeekSchedule = Object.fromEntries(DAYS.map((d) => [d, [] as WeekSchedule[string]]));
@@ -42,6 +48,17 @@ export default async function Home() {
 
   return (
     <div className="space-y-5">
+      {myBirthday && <BirthdayBanner firstName={me.full_name.split(" ")[0]} />}
+      {celebrating.length > 0 && (
+        <section className="flex items-center gap-3 rounded-2xl border border-pink-200 bg-pink-50 px-4 py-3">
+          <svg viewBox="0 0 24 24" className="h-6 w-6 flex-none text-pink-600" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c2 1.5 4 1.5 7 0s5-1.5 7 0M12 12V8M12 5.5c.8-.8.8-1.7 0-2.5-.8.8-.8 1.7 0 2.5Z" />
+          </svg>
+          <span>
+            היום חוגגים יום הולדת: <b>{celebrating.map((p) => p.full_name).join(", ")}</b>. אל תשכחו לאחל מזל טוב!
+          </span>
+        </section>
+      )}
       {announcements && announcements.length > 0 && (
         <section className="card space-y-3">
           <h2 className="flex items-center gap-2 font-bold text-lg">

@@ -32,6 +32,17 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind
 
 Local development: `npm install`, fill `.env.local`, `npm run dev`.
 
+## Station rules
+
+Set under **תחנות** (admins): how day-off requests are approved per station (100FM: manager → CEO; 91FM: no approval,
+sent straight to finance; 89.1FM: one station approver), who may edit each station's schedule, and the finance mailboxes.
+
+## Monthly report
+
+`/api/cron/monthly-report` runs daily (vercel.json, 16:00 UTC) and on the last day of each month (Israel time) emails each
+finance team the approved days off and sick / reserve-duty days that fall in that month, with an Excel (CSV) file.
+Finance can also view any month, download it or send it again under **דוח חודשי**.
+
 ## Roles
 
 | Flag | Meaning |

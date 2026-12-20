@@ -28,6 +28,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
             {canEdit
               ? "גררו תוכנית כדי להזיז אותה, גם ליום אחר. גררו את הפס התחתון כדי להאריך או לקצר. לחיצה על משבצת ריקה מוסיפה תוכנית."
               : "הלוח השבועי הקבוע. לחיצה על תוכנית מציגה את הפרטים."}
+            {me.is_admin && <> <Link href="/admin/stations" className="text-rose-700 hover:underline">ניהול הרשאות עריכה</Link></>}
           </p>
         </div>
         <nav className="flex gap-1 rounded-xl bg-gray-200 p-1">

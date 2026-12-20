@@ -52,9 +52,9 @@ export default async function PrintDayoff({ params }: { params: Promise<{ id: st
       <div className="grid grid-cols-3 gap-6">
         <Sig label="העובד/ת" who={name.get(r.employee_id)} sig={r.employee_signature} at={r.created_at} />
         {r.manager_id
-          ? <Sig label="מנהל/ת ישיר/ה" who={name.get(r.manager_id)} sig={r.manager_signature} at={r.manager_decided_at} />
+          ? <Sig label={r.approval_mode === "single" ? "מאשר/ת התחנה" : "מנהל/ת ישיר/ה"} who={name.get(r.manager_id)} sig={r.manager_signature} at={r.manager_decided_at} />
           : <div />}
-        <Sig label="מנכ״ל" who={r.ceo_id ? name.get(r.ceo_id) : ""} sig={r.ceo_signature} at={r.ceo_decided_at} />
+        {r.ceo_signature ? <Sig label="מנכ״ל" who={r.ceo_id ? name.get(r.ceo_id) : ""} sig={r.ceo_signature} at={r.ceo_decided_at} /> : <div />}
       </div>
     </div>
   );

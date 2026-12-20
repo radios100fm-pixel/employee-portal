@@ -7,7 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { appUrl, button, esc, sendMail } from "@/lib/email";
 import { addDayOffEvent, removeEvent } from "@/lib/gcal";
 import { countDays, fmtDays, fmtRange } from "@/lib/dayoff";
-import type { DayoffRequest, Profile } from "@/lib/types";
+import type { DayoffRequest, Profile, Station } from "@/lib/types";
 
 export type DayoffFormState = { error?: string };
 
@@ -40,6 +40,30 @@ async function notifyEmployee(employee: Profile, r: DayoffRequest, approved: boo
   });
 }
 
+/** After final approval: CEO calendar for senior management; stations without approval notify finance now. */
+async function onApproved(admin: ReturnType<typeof createAdminClient>, r: DayoffRequest, emp: Profile, station: Station) {
+  if (r.is_senior) {
+    const calendar_event_id = await addDayOffEvent({
+      name: emp.full_name, start: r.start_date, end: r.end_date, halfDay: r.half_day, notes: r.notes,
+    });
+    if (calendar_event_id) await admin.from("dayoff_requests").update({ calendar_event_id }).eq("id", r.id);
+  }
+  if (station.approval_mode === "none") {
+    const { data: rec } = await admin.from("finance_recipients").select("email").eq("finance_group", station.finance_group);
+    const to = (rec ?? []).map((x) => x.email as string);
+    if (to.length) {
+      await sendMail({
+        to,
+        replyTo: emp.email,
+        subject: `חופשה – ${emp.full_name} – ${station.name} – ${fmtRange(r)}`,
+        html: `<p><b>${esc(emp.full_name)}</b> (${esc(station.name)}) רשם/ה חופשה: <b>${fmtRange(r)}</b> (${fmtDays(Number(r.days))}).</p>
+${r.notes ? `<p>הערות: ${esc(r.notes)}</p>` : ""}
+<p>${button(appUrl(`/dayoff/${r.id}`), "לצפייה בטופס")}</p>`,
+      });
+    }
+  }
+}
+
 export async function submitDayoff(_: DayoffFormState, form: FormData): Promise<DayoffFormState> {
   const me = await requireProfile();
   const start = String(form.get("start_date") || "");
@@ -54,15 +78,33 @@ export async function submitDayoff(_: DayoffFormState, form: FormData): Promise<
   if (!validSig(signature)) return { error: "יש לחתום על הבקשה." };
 
   const admin = createAdminClient();
-  const ceo = await getCeo(admin);
-  const manager = me.manager_id
-    ? ((await admin.from("profiles").select("*").eq("id", me.manager_id).eq("active", true).maybeSingle()).data as Profile | null)
-    : null;
+  const [ceo, { data: stationRow }] = await Promise.all([
+    getCeo(admin),
+    admin.from("stations").select("*").eq("id", me.station_id).single(),
+  ]);
+  const station = stationRow as Station;
+  const getActive = async (id: string | null) =>
+    id ? ((await admin.from("profiles").select("*").eq("id", id).eq("active", true).maybeSingle()).data as Profile | null) : null;
 
-  // Route: CEO self-approves; senior management, people without an active manager,
-  // and people whose manager is the CEO skip the manager stage.
+  // Who approves, by the station's rule:
+  //  chain  → direct manager, then CEO (senior management, no manager, or manager = CEO: CEO only)
+  //  single → the station's approver only (the approver's own request goes to the CEO)
+  //  none   → approved on submit
   const now = new Date().toISOString();
-  const skipManager = me.is_senior || !manager || manager.is_ceo;
+  let status: DayoffRequest["status"];
+  let approverId: string | null = null;
+  if (me.is_ceo || station.approval_mode === "none") {
+    status = "approved";
+  } else if (station.approval_mode === "single") {
+    const approver = await getActive(station.approver_id);
+    if (approver && approver.id !== me.id) { status = "pending_manager"; approverId = approver.id; }
+    else status = "pending_ceo";
+  } else {
+    const manager = await getActive(me.manager_id);
+    if (me.is_senior || !manager || manager.is_ceo) status = "pending_ceo";
+    else { status = "pending_manager"; approverId = manager.id; }
+  }
+
   const row = {
     employee_id: me.id,
     station_id: me.station_id,
@@ -73,8 +115,9 @@ export async function submitDayoff(_: DayoffFormState, form: FormData): Promise<
     notes,
     employee_signature: signature,
     is_senior: me.is_senior,
-    manager_id: skipManager ? null : manager!.id,
-    status: me.is_ceo ? "approved" : skipManager ? "pending_ceo" : "pending_manager",
+    approval_mode: station.approval_mode,
+    manager_id: approverId,
+    status,
     ...(me.is_ceo ? { ceo_id: me.id, ceo_signature: signature, ceo_decided_at: now } : {}),
   };
 
@@ -83,8 +126,12 @@ export async function submitDayoff(_: DayoffFormState, form: FormData): Promise<
   await admin.from("profiles").update({ signature }).eq("id", me.id);
 
   const r = data as DayoffRequest;
-  if (r.status === "pending_manager") await notifyApprover(manager!, me, r);
+  if (r.status === "pending_manager") {
+    const approver = await getActive(approverId);
+    if (approver) await notifyApprover(approver, me, r);
+  }
   if (r.status === "pending_ceo" && ceo) await notifyApprover(ceo, me, r);
+  if (r.status === "approved") await onApproved(admin, r, me, station);
 
   revalidatePath("/dayoff");
   redirect(`/dayoff/${r.id}?sent=1`);
@@ -121,22 +168,20 @@ export async function decideDayoff(form: FormData) {
       ...(asManager ? { manager_decided_at: now } : { ceo_id: me.id, ceo_decided_at: now }),
     }).eq("id", id).eq("status", r.status);
     await notifyEmployee(emp, r, false, reason);
-  } else if (asManager) {
+  } else if (asManager && r.approval_mode !== "single") {
     await admin.from("dayoff_requests").update({
       status: "pending_ceo", manager_signature: signature, manager_decided_at: now,
     }).eq("id", id).eq("status", "pending_manager");
     const ceo = await getCeo(admin);
     if (ceo) await notifyApprover(ceo, emp, r);
   } else {
-    let calendar_event_id: string | null = null;
-    if (r.is_senior) {
-      calendar_event_id = await addDayOffEvent({
-        name: emp.full_name, start: r.start_date, end: r.end_date, halfDay: r.half_day, notes: r.notes,
-      });
-    }
-    await admin.from("dayoff_requests").update({
-      status: "approved", ceo_id: me.id, ceo_signature: signature, ceo_decided_at: now, calendar_event_id,
-    }).eq("id", id).eq("status", "pending_ceo");
+    // Final approval: CEO in the chain, or the station's single approver.
+    const { data: stationRow } = await admin.from("stations").select("*").eq("id", r.station_id).single();
+    const final = asManager
+      ? { status: "approved", manager_signature: signature, manager_decided_at: now }
+      : { status: "approved", ceo_id: me.id, ceo_signature: signature, ceo_decided_at: now };
+    await admin.from("dayoff_requests").update(final).eq("id", id).eq("status", r.status);
+    await onApproved(admin, { ...r, status: "approved" }, emp, stationRow as Station);
     await notifyEmployee(emp, r, true);
   }
 
@@ -157,10 +202,20 @@ export async function cancelDayoff(form: FormData) {
   await admin.from("dayoff_requests").update({ status: "cancelled", calendar_event_id: null }).eq("id", id);
   if (r.calendar_event_id) await removeEvent(r.calendar_event_id);
   if (r.status === "approved") {
-    const ceo = await getCeo(admin);
-    if (ceo && ceo.id !== me.id) {
+    // Tell whoever was told about the approval: finance for no-approval stations, else the final approver.
+    let to: string[] = [];
+    if (r.approval_mode === "none") {
+      const { data: st } = await admin.from("stations").select("finance_group").eq("id", r.station_id).single();
+      const { data: rec } = await admin.from("finance_recipients").select("email").eq("finance_group", st?.finance_group ?? "");
+      to = (rec ?? []).map((x) => x.email as string);
+    } else {
+      const finalId = r.ceo_id ?? r.manager_id;
+      const { data: p } = finalId ? await admin.from("profiles").select("email").eq("id", finalId).maybeSingle() : { data: null };
+      if (p && finalId !== me.id) to = [p.email as string];
+    }
+    if (to.length) {
       await sendMail({
-        to: ceo.email,
+        to,
         subject: `חופשה בוטלה – ${me.full_name}`,
         html: `<p>${esc(me.full_name)} ביטל/ה את החופשה שאושרה ל-${fmtRange(r)}.</p>`,
       });

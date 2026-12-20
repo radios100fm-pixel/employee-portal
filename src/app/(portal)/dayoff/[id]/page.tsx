@@ -33,16 +33,17 @@ export default async function DayoffDetail({ params, searchParams }: {
   const canCancel = r.employee_id === me.id && !["rejected", "cancelled"].includes(r.status) && r.end_date >= new Date().toISOString().slice(0, 10);
   const needSign = canDecide && (!me.signature || sp.sign);
 
+  const managerState = r.manager_signature ? "done" as const : r.status === "pending_manager" ? "now" as const : r.rejected_by === r.manager_id ? "no" as const : "wait" as const;
+  const ceoState = r.status === "approved" && r.ceo_signature ? "done" as const : r.status === "pending_ceo" ? "now" as const : r.status === "rejected" && r.rejected_by !== r.manager_id ? "no" as const : "wait" as const;
   const steps = [
     { label: "הגשה", who: name.get(r.employee_id), at: r.created_at, sig: r.employee_signature, state: "done" as const },
     ...(r.manager_id ? [{
-      label: "מנהל/ת ישיר/ה", who: name.get(r.manager_id), at: r.manager_decided_at, sig: r.manager_signature,
-      state: r.manager_signature ? "done" as const : r.status === "pending_manager" ? "now" as const : r.rejected_by === r.manager_id ? "no" as const : "wait" as const,
+      label: r.approval_mode === "single" ? "מאשר/ת התחנה" : "מנהל/ת ישיר/ה", who: name.get(r.manager_id), at: r.manager_decided_at, sig: r.manager_signature, state: managerState,
     }] : []),
-    {
-      label: "מנכ״ל", who: r.ceo_id ? name.get(r.ceo_id) : undefined, at: r.ceo_decided_at, sig: r.ceo_signature,
-      state: r.status === "approved" ? "done" as const : r.status === "pending_ceo" ? "now" as const : r.status === "rejected" && r.rejected_by !== r.manager_id ? "no" as const : "wait" as const,
-    },
+    // The CEO step appears in the chain, and when a single-approver station's request went to the CEO.
+    ...(r.approval_mode !== "none" && (r.approval_mode === "chain" || !r.manager_id) ? [{
+      label: "מנכ״ל", who: r.ceo_id ? name.get(r.ceo_id) : undefined, at: r.ceo_decided_at, sig: r.ceo_signature, state: ceoState,
+    }] : []),
   ];
   const dot = { done: "bg-green-600 text-white", now: "bg-amber-100 text-amber-800 border border-amber-400", wait: "bg-gray-100 text-gray-400", no: "bg-red-600 text-white" };
 
@@ -83,6 +84,9 @@ export default async function DayoffDetail({ params, searchParams }: {
           ))}
         </ol>
 
+        {r.approval_mode === "none" && r.status === "approved" && (
+          <p className="text-sm text-gray-500">בתחנה הזו לא נדרש אישור. החופשה נשלחה להנהלת החשבונות.</p>
+        )}
         {r.is_senior && r.status === "approved" && (
           <p className="text-sm text-gray-500">{r.calendar_event_id ? "נוסף ליומן של המנכ״ל." : "לא נוסף ליומן (היומן עוד לא מחובר)."}</p>
         )}

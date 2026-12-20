@@ -11,6 +11,7 @@ function readForm(form: FormData) {
     full_name: String(form.get("full_name") || "").trim(),
     email: String(form.get("email") || "").trim().toLowerCase(),
     phone: String(form.get("phone") || "").trim() || null,
+    birthday: /^\d{4}-\d{2}-\d{2}$/.test(String(form.get("birthday") || "")) ? String(form.get("birthday")) : null,
     station_id: String(form.get("station_id") || ""),
     manager_id: manager || null,
     is_senior: form.get("is_senior") === "on",

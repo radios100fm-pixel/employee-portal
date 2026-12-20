@@ -1,4 +1,11 @@
-export type Station = { id: string; name: string; finance_group: string; sort: number };
+export type Station = {
+  id: string;
+  name: string;
+  finance_group: string;
+  sort: number;
+  approval_mode: "chain" | "none" | "single";
+  approver_id: string | null;
+};
 
 export type Profile = {
   id: string;
@@ -13,6 +20,7 @@ export type Profile = {
   is_finance: boolean;
   schedule_editor_stations: string[];
   signature: string | null;
+  birthday: string | null;
   active: boolean;
 };
 
@@ -48,6 +56,7 @@ export type DayoffRequest = {
   rejected_by: string | null;
   reject_reason: string | null;
   calendar_event_id: string | null;
+  approval_mode: "chain" | "none" | "single";
   created_at: string;
 };
 
@@ -77,3 +86,5 @@ export type ShowRow = {
   host: string;
   color: string;
 };
+
+export type ApprovalMode = "chain" | "none" | "single";

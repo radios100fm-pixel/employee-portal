@@ -30,6 +30,10 @@ export default function EmployeeForm({ action, stations, people, employee: e }: 
           <input name="phone" dir="ltr" defaultValue={e?.phone ?? ""} className="input mt-1" />
         </label>
         <label className="block">
+          <span className="text-sm font-medium">תאריך לידה</span>
+          <input name="birthday" type="date" defaultValue={e?.birthday ?? ""} className="input mt-1" />
+        </label>
+        <label className="block">
           <span className="text-sm font-medium">תחנה</span>
           <select name="station_id" required defaultValue={e?.station_id ?? ""} className="input mt-1">
             <option value="" disabled>בחרו תחנה</option>
