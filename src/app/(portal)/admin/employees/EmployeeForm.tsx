@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { hasRealEmail, type Profile, type Station } from "@/lib/types";
 import type { FormState } from "./actions";
+import DateInput from "@/components/DateInput";
 
 type Props = {
   action: (state: FormState, form: FormData) => Promise<FormState>;
@@ -32,7 +33,7 @@ export default function EmployeeForm({ action, stations, people, employee: e }: 
         </label>
         <label className="block">
           <span className="text-sm font-medium">תאריך לידה</span>
-          <input name="birthday" type="date" defaultValue={e?.birthday ?? ""} className="input mt-1" />
+          <DateInput name="birthday" defaultValue={e?.birthday ?? ""} className="input mt-1" />
         </label>
         <label className="block">
           <span className="text-sm font-medium">תחנה</span>

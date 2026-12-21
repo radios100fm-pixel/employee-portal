@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import SignaturePad from "@/components/SignaturePad";
 import { countDays, fmtDays } from "@/lib/dayoff";
 import { submitDayoff, type DayoffFormState } from "./actions";
+import DateInput from "@/components/DateInput";
 
 export default function DayoffForm({ savedSignature, route }: { savedSignature: string | null; route: string }) {
   const [state, action, pending] = useActionState<DayoffFormState, FormData>(submitDayoff, {});
@@ -18,13 +19,13 @@ export default function DayoffForm({ savedSignature, route }: { savedSignature: 
       <div className="grid grid-cols-2 gap-3">
         <label className="text-sm font-semibold">
           מתאריך
-          <input type="date" name="start_date" required min={today} value={start}
+          <DateInput name="start_date" required min={today} value={start}
             onChange={(e) => { setStart(e.target.value); if (!end || end < e.target.value) setEnd(e.target.value); }}
             className="input mt-1.5 bg-gray-50" />
         </label>
         <label className={`text-sm font-semibold ${half ? "opacity-40" : ""}`}>
           עד תאריך
-          <input type="date" name="end_date" required={!half} disabled={half} min={start || today} value={half ? start : end}
+          <DateInput name="end_date" required={!half} disabled={half} min={start || today} value={half ? start : end}
             onChange={(e) => setEnd(e.target.value)} className="input mt-1.5 bg-gray-50" />
         </label>
       </div>
