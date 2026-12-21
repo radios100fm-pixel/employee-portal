@@ -1,5 +1,7 @@
 import { requireAdmin } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { appUrl } from "@/lib/email";
 import { stationLogo } from "@/lib/logos";
 import type { Profile, Station } from "@/lib/types";
 import { addRecipient, removeRecipient, saveApprovalRule, setScheduleEditor } from "./actions";
@@ -20,6 +22,8 @@ export default async function StationsAdmin() {
     supabase.from("profiles").select("*").eq("active", true).order("full_name"),
     supabase.from("finance_recipients").select("*").order("email"),
   ]);
+  const { data: feed } = await createAdminClient().from("app_settings").select("value").eq("key", "ceo_calendar_token").maybeSingle();
+  const feedUrl = feed?.value ? appUrl(`/api/calendar/${feed.value}`) : null;
   const st = (stations ?? []) as Station[];
   const all = (people ?? []) as Profile[];
 
@@ -104,6 +108,19 @@ export default async function StationsAdmin() {
           </section>
         );
       })}
+
+      {feedUrl && (
+        <section className="card p-6 space-y-3">
+          <h2 className="text-xl font-bold">יומן המנכ״ל</h2>
+          <p className="text-[15px] text-gray-700">
+            חופשות מאושרות של הנהלה בכירה מופיעות ביומן הזה. מוסיפים אותו פעם אחת ביומן גוגל של המנכ״ל:
+            בגוגל קלנדר במחשב ← &quot;יומנים אחרים&quot; ← + ← &quot;מכתובת URL&quot; ← מדביקים את הקישור ← &quot;הוספת יומן&quot;.
+            גוגל מרענן אותו כמה פעמים ביום.
+          </p>
+          <input readOnly value={feedUrl} dir="ltr" className="input font-mono text-sm" aria-label="קישור ליומן" />
+          <p className="text-xs text-gray-500">הקישור פרטי. לא לשתף אותו מעבר למנכ״ל.</p>
+        </section>
+      )}
     </div>
   );
 }

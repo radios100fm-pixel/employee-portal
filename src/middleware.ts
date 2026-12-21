@@ -3,7 +3,10 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
   // Cron endpoints authenticate with CRON_SECRET, not a login session.
-  if (request.nextUrl.pathname.startsWith("/api/cron/")) return NextResponse.next();
+  // The CEO calendar feed is protected by its secret token (Google Calendar polls it without a session).
+  if (request.nextUrl.pathname.startsWith("/api/cron/") || request.nextUrl.pathname.startsWith("/api/calendar/")) {
+    return NextResponse.next();
+  }
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
