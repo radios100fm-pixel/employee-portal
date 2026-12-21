@@ -1,4 +1,5 @@
 import "server-only";
+import { hasRealEmail } from "./types";
 import nodemailer from "nodemailer";
 
 type Mail = {
@@ -24,6 +25,10 @@ function getTransport() {
 
 /** Sends an email. Without SMTP settings it only logs, so local development works. Never throws. */
 export async function sendMail(mail: Mail): Promise<boolean> {
+  // Employees added without an email have a placeholder address: never send to it.
+  const to = (Array.isArray(mail.to) ? mail.to : [mail.to]).filter(hasRealEmail);
+  if (to.length === 0) return false;
+  mail = { ...mail, to };
   const t = getTransport();
   if (!t) {
     console.log("[email skipped: no SMTP]", mail.to, mail.subject);
