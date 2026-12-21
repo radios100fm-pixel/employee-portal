@@ -41,10 +41,10 @@ export function weekStart(offset: 0 | 1 = 0, today = ilToday()) {
 
 const DAY_HE = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
 
-/** "יום שני 22.12" */
+/** "יום שני 22/12" */
 export function dateLabel(date: string) {
   const [, m, d] = date.split("-");
-  return `יום ${DAY_HE[dayOfWeek(date)]} ${Number(d)}.${Number(m)}`;
+  return `יום ${DAY_HE[dayOfWeek(date)]} ${d}/${m}`;
 }
 
 export const shiftTime = (r: Pick<ShiftReplacement, "start_min" | "duration_min">) =>

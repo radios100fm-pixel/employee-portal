@@ -15,9 +15,10 @@ export function countDays(start: string, end: string, halfDay: boolean) {
   return Math.round(ms / 86_400_000) + 1;
 }
 
+/** YYYY-MM-DD -> DD/MM/YYYY */
 export function fmtDate(d: string) {
-  const [y, m, day] = d.split("-");
-  return `${Number(day)}.${Number(m)}.${y.slice(2)}`;
+  const [y, m, day] = d.slice(0, 10).split("-");
+  return `${day}/${m}/${y}`;
 }
 
 export function fmtRange(r: Pick<DayoffRequest, "start_date" | "end_date" | "half_day">) {
@@ -30,5 +31,9 @@ export function fmtDays(n: number) {
 }
 
 export function fmtDateTime(ts: string) {
-  return new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", dateStyle: "short", timeStyle: "short" }).format(new Date(ts));
+  // DD/MM/YYYY HH:MM, Israel time
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jerusalem", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date(ts)).map((x) => [x.type, x.value]));
+  return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;
 }

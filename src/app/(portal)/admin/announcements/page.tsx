@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import type { Announcement, Station } from "@/lib/types";
 import { createAnnouncement, deleteAnnouncement } from "./actions";
+import DateInput from "@/components/DateInput";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function AnnouncementsPage() {
           </label>
           <label className="block">
             <span className="text-sm font-medium">מוצג עד (לא חובה)</span>
-            <input type="date" name="expires_on" className="input mt-1" />
+            <DateInput name="expires_on" className="input mt-1" />
           </label>
         </div>
         <button className="btn-primary">פרסום</button>

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { ACCEPT, DOC_TYPES, MAX_FILES, MAX_FILE_MB } from "@/lib/finance";
 import type { FinanceDocType, Station } from "@/lib/types";
 import { sendFinanceDocs, type SendState } from "./actions";
+import DateInput from "@/components/DateInput";
 
 type Up = { path: string; name: string; size: number };
 
@@ -82,8 +83,8 @@ export default function FinanceForm({ userId, stations, myStation, recipients }:
 
       {type && DOC_TYPES[type].needsDates && (
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-sm font-semibold">מתאריך<input type="date" name="start_date" required className="input mt-1.5 bg-gray-50" /></label>
-          <label className="text-sm font-semibold">עד תאריך<input type="date" name="end_date" className="input mt-1.5 bg-gray-50" /></label>
+          <label className="text-sm font-semibold">מתאריך<DateInput name="start_date" required className="input mt-1.5 bg-gray-50" /></label>
+          <label className="text-sm font-semibold">עד תאריך<DateInput name="end_date" className="input mt-1.5 bg-gray-50" /></label>
         </div>
       )}
 
