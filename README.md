@@ -26,9 +26,10 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind
    `APP_URL` is the Vercel address (or your own domain later).
 4. **First admin**: `node --env-file=.env.local scripts/create-admin.mjs you@100fm.co.il "Full Name" 100fm`,
    then log in and add everyone under **עובדים**.
-5. **CEO calendar (optional, can be later)**: Google Cloud → new project → enable Calendar API → service account →
-   JSON key (`GOOGLE_SERVICE_ACCOUNT_*`). The CEO shares their calendar with the service account email,
-   "Make changes to events". `CEO_CALENDAR_ID` is the CEO's calendar address.
+5. **CEO calendar**: approved senior-management days off are published as a private calendar feed. An admin copies the
+   link from **תחנות** (bottom of the page) and adds it once in the CEO's Google Calendar ("Other calendars → From URL").
+   Optional instead: direct Google Calendar API (`GOOGLE_SERVICE_ACCOUNT_*`, `CEO_CALENDAR_ID`; the CEO shares the calendar
+   with the service account, "Make changes to events").
 
 Local development: `npm install`, fill `.env.local`, `npm run dev`.
 
