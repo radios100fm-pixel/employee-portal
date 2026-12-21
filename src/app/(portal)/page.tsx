@@ -2,6 +2,8 @@ import Link from "next/link";
 import Icon, { type IconName } from "@/components/Icon";
 import BirthdayBanner from "@/components/BirthdayBanner";
 import { isBirthdayToday } from "@/lib/birthday";
+import AckShiftButton from "@/components/AckShiftButton";
+import { dateLabel, ilToday, shiftTime, type ShiftReplacement } from "@/lib/shifts";
 import { requireProfile } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { onAirNow, fmtTime, israelNow, DAYS, type WeekSchedule } from "@/lib/schedule";
@@ -20,7 +22,7 @@ export default async function Home() {
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 
-  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }, { data: colleagues }] = await Promise.all([
+  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }, { data: colleagues }, { data: myShiftRows }] = await Promise.all([
     supabase
       .from("announcements")
       .select("*")
@@ -31,6 +33,8 @@ export default async function Home() {
     supabase.from("stations").select("*"),
     supabase.from("shows").select("*").eq("station_id", me.station_id),
     supabase.from("profiles").select("id, full_name, birthday").eq("station_id", me.station_id).eq("active", true).not("birthday", "is", null),
+    supabase.from("shift_replacements").select("*").eq("replacement_id", me.id).gte("on_date", ilToday())
+      .order("on_date").order("start_min").limit(6),
   ]);
   const myBirthday = isBirthdayToday(me.birthday);
   const celebrating = ((colleagues ?? []) as Pick<Profile, "id" | "full_name" | "birthday">[])
@@ -44,6 +48,9 @@ export default async function Home() {
   const { day, minute } = israelNow();
   const next = week?.[day]?.find((s) => s.start > minute) ?? week?.[DAYS[(DAYS.indexOf(day as (typeof DAYS)[number]) + 1) % 7]]?.[0];
   const progress = show ? Math.min(100, Math.max(0, (((minute - show.start + 1440) % 1440) / show.duration) * 100)) : 0;
+  const todayIl = ilToday();
+  const myShifts = ((myShiftRows ?? []) as ShiftReplacement[])
+    .filter((r) => r.on_date > todayIl || r.start_min + r.duration_min > minute);
   const dateLine = new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   return (
@@ -57,6 +64,28 @@ export default async function Home() {
           <span>
             היום חוגגים יום הולדת: <b>{celebrating.map((p) => p.full_name).join(", ")}</b>. אל תשכחו לאחל מזל טוב!
           </span>
+        </section>
+      )}
+      {myShifts.length > 0 && (
+        <section className="rounded-2xl border-2 border-amber-400 bg-amber-50 px-4 py-3.5 space-y-2">
+          <h2 className="flex items-center gap-2 font-bold text-lg text-amber-950">
+            <Icon name="swap" className="h-5 w-5" /> את/ה נדרש/ת לשידור
+          </h2>
+          <ul className="space-y-2">
+            {myShifts.map((r) => (
+              <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl bg-white px-3 py-2">
+                <span className="font-semibold">{dateLabel(r.on_date)}{r.on_date === todayIl && " (היום)"}</span>
+                <span dir="ltr" className="text-sm text-gray-600">{shiftTime(r)}</span>
+                <span className="font-bold">{r.show_name}</span>
+                {r.original_host && <span className="text-sm text-gray-500">במקום {r.original_host}</span>}
+                {r.note && <span className="text-sm text-gray-500">· {r.note}</span>}
+                <span className="ms-auto">
+                  {r.seen_at ? <span className="text-sm text-green-700">✓ אישרת</span> : <AckShiftButton id={r.id} />}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/board" className="text-sm font-semibold text-amber-900 hover:underline">ללוח השיבוצים ←</Link>
         </section>
       )}
       {announcements && announcements.length > 0 && (

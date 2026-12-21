@@ -5,6 +5,8 @@ import Icon from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
 import { stationLogo } from "@/lib/logos";
 import { myLegalStatus } from "@/lib/legal";
+import { createClient } from "@/lib/supabase/server";
+import { BOARD_STATIONS, canViewBoard, ilToday } from "@/lib/shifts";
 import { signOut } from "./actions";
 import NavLink from "./NavLink";
 
@@ -20,6 +22,14 @@ export default async function PortalLayout({ children }: { children: React.React
     const legal = await myLegalStatus(me.id);
     if (legal.some((x) => x.state !== "ok")) redirect("/legal");
   }
+  // Replacement board (לוח שיבוצים): its station's staff and managers see it; a badge counts shifts I haven't confirmed.
+  const supabase = await createClient();
+  const [{ data: boardStations }, { count: unseenShifts }] = await Promise.all([
+    supabase.from("stations").select("id, approver_id").in("id", BOARD_STATIONS),
+    supabase.from("shift_replacements").select("id", { count: "exact", head: true })
+      .eq("replacement_id", me.id).is("seen_at", null).gte("on_date", ilToday()),
+  ]);
+  const showBoard = (boardStations ?? []).some((s) => canViewBoard(me, s.id, s.approver_id)) || (unseenShifts ?? 0) > 0;
   const logo = stationLogo(me.station_id);
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
@@ -47,6 +57,12 @@ export default async function PortalLayout({ children }: { children: React.React
             <NavLink href="/dayoff" icon="dayoff">חופשות</NavLink>
             <NavLink href="/finance" icon="finance">מסמכים לכספים</NavLink>
             <NavLink href="/schedule" icon="schedule">לוח שידורים</NavLink>
+            {showBoard && (
+              <NavLink href="/board" icon="swap">
+                לוח שיבוצים
+                {!!unseenShifts && <span className="rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold px-1.5 leading-5" aria-label={`${unseenShifts} חדשים`}>{unseenShifts}</span>}
+              </NavLink>
+            )}
             <NavLink href="/legal" icon="approve">נהלים</NavLink>
             {(me.is_finance || me.is_admin) && <NavLink href="/reports" icon="finance">דוח חודשי</NavLink>}
             {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
