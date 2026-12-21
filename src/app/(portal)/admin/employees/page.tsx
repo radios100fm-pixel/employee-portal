@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
-import type { Profile, Station } from "@/lib/types";
+import { hasRealEmail, type Profile, type Station } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +49,9 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Pr
               <tr key={p.id} className={`border-t border-slate-100 ${p.active ? "" : "opacity-50"}`}>
                 <td className="p-3">
                   <div className="font-medium">{p.full_name}</div>
-                  <div className="text-slate-500" dir="ltr" style={{ textAlign: "right" }}>{p.email}</div>
+                  {hasRealEmail(p.email)
+                    ? <div className="text-slate-500" dir="ltr" style={{ textAlign: "right" }}>{p.email}</div>
+                    : <div className="text-amber-700 font-medium">חסר מייל, עדיין לא יכול להיכנס</div>}
                 </td>
                 <td className="p-3">{stationName.get(p.station_id)}</td>
                 <td className="p-3">{p.manager_id ? byId.get(p.manager_id)?.full_name : "—"}</td>

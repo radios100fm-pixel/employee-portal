@@ -109,3 +109,7 @@ export type LegalAck = {
   full_name: string;
   acknowledged_at: string;
 };
+
+/** Employees added before their email is known get a placeholder address (they can't log in until it's replaced). */
+export const NO_EMAIL_DOMAIN = "@no-email.invalid";
+export const hasRealEmail = (email: string) => !email.endsWith(NO_EMAIL_DOMAIN);

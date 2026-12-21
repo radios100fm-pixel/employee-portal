@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import type { Profile, Station } from "@/lib/types";
+import { hasRealEmail, type Profile, type Station } from "@/lib/types";
 import type { FormState } from "./actions";
 
 type Props = {
@@ -23,7 +23,8 @@ export default function EmployeeForm({ action, stations, people, employee: e }: 
         </label>
         <label className="block">
           <span className="text-sm font-medium">מייל (לכניסה לפורטל)</span>
-          <input name="email" type="email" required dir="ltr" defaultValue={e?.email} className="input mt-1" />
+          <input name="email" type="email" required dir="ltr" defaultValue={e && hasRealEmail(e.email) ? e.email : ""}
+            placeholder={e && !hasRealEmail(e.email) ? "חסר מייל, יש להוסיף" : undefined} className="input mt-1" />
         </label>
         <label className="block">
           <span className="text-sm font-medium">טלפון</span>
