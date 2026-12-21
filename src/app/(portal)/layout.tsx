@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
 import { stationLogo } from "@/lib/logos";
+import { myLegalStatus } from "@/lib/legal";
 import { signOut } from "./actions";
 import NavLink from "./NavLink";
 
@@ -10,6 +13,13 @@ const RING: Record<string, string> = { "100fm": "#facc15", "91fm": "#3b82f6", "8
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const me = await requireProfile();
+  // Until every published legal document is confirmed (yearly), the portal shows only /legal.
+  // Admins can still reach /admin, to fix a document.
+  const path = (await headers()).get("x-pathname") ?? "";
+  if (!path.startsWith("/legal") && !(me.is_admin && path.startsWith("/admin"))) {
+    const legal = await myLegalStatus(me.id);
+    if (legal.some((x) => x.state !== "ok")) redirect("/legal");
+  }
   const logo = stationLogo(me.station_id);
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
@@ -37,10 +47,12 @@ export default async function PortalLayout({ children }: { children: React.React
             <NavLink href="/dayoff" icon="dayoff">חופשות</NavLink>
             <NavLink href="/finance" icon="finance">מסמכים לכספים</NavLink>
             <NavLink href="/schedule" icon="schedule">לוח שידורים</NavLink>
+            <NavLink href="/legal" icon="approve">נהלים</NavLink>
             {(me.is_finance || me.is_admin) && <NavLink href="/reports" icon="finance">דוח חודשי</NavLink>}
             {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
             {me.is_admin && <NavLink href="/admin/announcements" icon="megaphone">הודעות</NavLink>}
             {me.is_admin && <NavLink href="/admin/stations" icon="radio">תחנות</NavLink>}
+            {me.is_admin && <NavLink href="/admin/legal" icon="approve">נהלים ואישורים</NavLink>}
           </nav>
           <div className="flex items-center gap-2">
             <span className="h-9 w-9 rounded-full bg-rose-300 text-rose-900 font-bold text-sm flex items-center justify-center" title={me.full_name}>

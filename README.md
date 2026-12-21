@@ -44,6 +44,18 @@ sent straight to finance; 89.1FM: one station approver), who may edit each stati
 finance team the approved days off and sick / reserve-duty days that fall in that month, with an Excel (CSV) file.
 Finance can also view any month, download it or send it again under **דוח חודשי**.
 
+## Legal documents
+
+Admins add documents under **נהלים ואישורים** (text, a PDF, or both). A new document is a draft until it's published.
+Every employee must tick "I read and understood" each published document before using the portal; a confirmation is
+valid for 365 days and for the document's current version (editing with "ask everyone again", or the reconfirm button,
+starts a new version). The page shows who confirmed and when. Confirmations are never edited or deleted.
+
+## Login
+
+Email code (OTP), no passwords. Employees stay signed in for 365 days from the code login, then are asked to log in again
+(the middleware checks the session's sign-in time; auth cookies last 365 days).
+
 ## Roles
 
 | Flag | Meaning |

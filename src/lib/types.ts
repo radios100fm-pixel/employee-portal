@@ -88,3 +88,24 @@ export type ShowRow = {
 };
 
 export type ApprovalMode = "chain" | "none" | "single";
+
+export type LegalDocument = {
+  id: string;
+  title: string;
+  body: string;
+  file_path: string | null;
+  file_name: string | null;
+  version: number;
+  published: boolean;
+  sort: number;
+  updated_at: string;
+};
+
+export type LegalAck = {
+  id: string;
+  document_id: string;
+  user_id: string;
+  version: number;
+  full_name: string;
+  acknowledged_at: string;
+};
