@@ -59,3 +59,36 @@ a:hover .logo-wrap img { transform: rotate(-8deg) scale(1.08); }
   .sheet:last-of-type { break-after: auto; }
   .no-print { display: none !important; }
 }
+
+/* Login: full-screen studio video, glass card, station logos with broadcast rings */
+.login-page { background: #0b0b14; overflow: hidden; }
+.login-bg { position: fixed; inset: 0; z-index: 0; }
+.login-bg-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(2px); transform: scale(1.04); }
+.login-bg-video { opacity: 0; transition: opacity .8s ease; }
+.login-bg-video.is-playing { opacity: 1; }
+.login-bg-shade {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(8,8,20,.35) 0%, rgba(8,8,20,.75) 70%), linear-gradient(to bottom, rgba(8,8,20,.92) 0%, rgba(8,8,20,.2) 16%, rgba(8,8,20,.2) 60%, rgba(8,8,20,.6) 100%);
+}
+.login-card {
+  background: rgba(15, 15, 30, .55); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+.login-card .input { background: rgba(255,255,255,.95); color: #0f172a; }
+.login-logo {
+  position: relative; width: 72px; height: 72px; flex: none; display: flex; align-items: center; justify-content: center;
+  animation: logo-pop .7s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.login-logo::before, .login-logo::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 999px; border: 2px solid var(--ring);
+  opacity: 0; animation: logo-ring 3s ease-out infinite;
+}
+.login-logo::after { animation-delay: 1.5s; }
+.login-logo img { position: relative; width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
+@media (min-width: 640px) { .login-logo, .login-logo img { width: 84px; height: 84px; } }
+.on-air-dot { width: 8px; height: 8px; border-radius: 999px; background: #f43f5e; box-shadow: 0 0 10px #f43f5e; animation: on-air 1.6s ease-in-out infinite; }
+@keyframes on-air { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .login-logo, .login-logo::before, .login-logo::after, .on-air-dot { animation: none; }
+}
