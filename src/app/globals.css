@@ -87,6 +87,18 @@ a:hover .logo-wrap img { transform: rotate(-8deg) scale(1.08); }
 .login-logo::after { animation-delay: 1.5s; }
 .login-logo img { position: relative; width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
 @media (min-width: 640px) { .login-logo, .login-logo img { width: 84px; height: 84px; } }
+.login-install {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 16px;
+  border-radius: 16px; border: 1px solid rgba(255,255,255,.22); background: rgba(15,15,30,.55); color: #fff; font-weight: 500;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.login-install:active { background: rgba(255,255,255,.16); }
+/* Install steps: a sheet from the bottom of the phone's screen */
+.install-sheet {
+  position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto;
+  border-radius: 24px 24px 0 0; background: #fff; color: #0f172a; padding-bottom: env(safe-area-inset-bottom);
+}
+.install-sheet::backdrop { background: rgba(0,0,0,.6); }
 .on-air-dot { width: 8px; height: 8px; border-radius: 999px; background: #f43f5e; box-shadow: 0 0 10px #f43f5e; animation: on-air 1.6s ease-in-out infinite; }
 @keyframes on-air { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) {

@@ -69,6 +69,7 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+// The manifest is public: phones fetch it without the login cookies when installing the portal.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp|ico|mp4|webm)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|webp|ico|mp4|webm)$).*)"],
 };

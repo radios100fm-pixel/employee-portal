@@ -12,6 +12,8 @@ const PATHS = {
   check: "M20 6 9 17l-5-5",
   clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2",
   swap: "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
+  install: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM12 7v7m0 0-3-3m3 3 3-3M10.5 18.5h3",
+  share: "M12 15V3m0 0L8.5 6.5M12 3l3.5 3.5M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2",
 } as const;
 
 export type IconName = keyof typeof PATHS;
