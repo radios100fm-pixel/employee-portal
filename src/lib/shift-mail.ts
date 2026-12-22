@@ -21,7 +21,7 @@ export async function mailShift(kind: Kind, r: ShiftReplacement, userId: string 
   const instead = r.original_host ? ` במקום ${esc(r.original_host)}` : "";
   const body = {
     assigned: `<p>שלום ${first},</p><p>שובצת לשידור ${what}${instead}.</p>${r.note ? `<p>הערה: ${esc(r.note)}</p>` : ""}
-      <p>${button(appUrl("/board"), "ללוח השיבוצים")}</p><p>נא לאשר בפורטל שראית.</p>`,
+      <p>${button(appUrl("/board"), "ללוח השיבוצים")}</p><p>נא לאשר בקונסולה שראית.</p>`,
     cancelled: `<p>שלום ${first},</p><p>ההחלפה שלך ב${what} בוטלה. אין צורך להגיע.</p><p>${button(appUrl("/board"), "ללוח השיבוצים", "#475569")}</p>`,
     reminder: `<p>שלום ${first},</p><p>תזכורת: מחר את/ה בשידור ${what}${instead}.</p>${r.note ? `<p>הערה: ${esc(r.note)}</p>` : ""}
       <p>${button(appUrl("/board"), "ללוח השיבוצים")}</p>`,

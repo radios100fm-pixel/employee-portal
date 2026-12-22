@@ -112,7 +112,7 @@ export async function hoursPdf({ report: r, employee, station, manager }: HoursP
   sign(M, "אישור מנהל/ת", manager || "—", r.status === "approved" ? r.decided_at : null,
     r.status === "approved" ? r.manager_signature : null, r.status === "approved" ? "" : "עוד לא אושר");
 
-  text(`הופק מפורטל העובדים · ${fmtDateTime(new Date().toISOString())}`, right, PAGE_H - 30, { size: 8, color: GRAY });
+  text(`הופק מהקונסולה · ${fmtDateTime(new Date().toISOString())}`, right, PAGE_H - 30, { size: 8, color: GRAY });
   text(r.id.slice(0, 8).toUpperCase(), M, PAGE_H - 30, { size: 8, color: GRAY, align: "left" });
 
   doc.end();

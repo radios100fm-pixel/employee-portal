@@ -1,4 +1,4 @@
-# פורטל העובדים · 100FM / 91FM / 89.1FM
+# הקונסולה · 100FM / 91FM / 89.1FM
 
 Employee portal for the three stations: day-off requests, documents to finance, weekly schedules.
 Hebrew, right-to-left, mobile first.
@@ -18,7 +18,7 @@ Stack: Next.js 15 (App Router) · Supabase (Postgres, auth, storage) · Tailwind
    - **SQL editor**: run the files in `supabase/migrations/` in order (or the combined `setup.sql`).
    - **Authentication → Sign in / Providers → Email**: turn off "Allow new users to sign up".
    - **Authentication → Email templates → Magic link**: put the code in the body, e.g.
-     `<h2>קוד הכניסה שלך לפורטל</h2><p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p>`
+     `<h2>קוד הכניסה שלך לקונסולה</h2><p style="font-size:28px;letter-spacing:6px"><b>{{ .Token }}</b></p>`
    - **Authentication → SMTP settings**: use the same SMTP as below, so login codes come from the company address.
 2. **Email (SMTP)**: a mailbox for the portal (e.g. a Gmail/Workspace account with 2-step verification and an
    app password). Fills `SMTP_*` and `MAIL_FROM`.

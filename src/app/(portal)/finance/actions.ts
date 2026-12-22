@@ -57,7 +57,7 @@ export async function sendFinanceDocs(_: SendState, form: FormData): Promise<Sen
     html: `<p><b>${esc(me.full_name)}</b> (${esc((station as Station).name)}) שלח/ה ${label}.</p>
 ${dates ? `<p>תאריכים: ${dates}</p>` : ""}
 ${notes ? `<p>הערות: ${esc(notes)}</p>` : ""}
-${tooBig ? "<p>הקבצים גדולים מדי למייל. אפשר להוריד אותם מהפורטל, בעמוד המסמכים.</p>" : `<p>מצורפים ${attachments.length} קבצים.</p>`}
+${tooBig ? "<p>הקבצים גדולים מדי למייל. אפשר להוריד אותם מהקונסולה, בעמוד המסמכים.</p>" : `<p>מצורפים ${attachments.length} קבצים.</p>`}
 <p>אפשר להשיב למייל הזה ישירות לעובד/ת.</p>`,
     attachments: tooBig ? [] : attachments,
   });

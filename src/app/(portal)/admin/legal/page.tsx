@@ -27,7 +27,7 @@ export default async function AdminLegalPage() {
       <div>
         <h1 className="text-2xl font-bold">נהלים ואישורי קריאה</h1>
         <p className="text-sm text-slate-500">
-          כל עובד חייב לאשר שקרא כל מסמך שפורסם, לפני שהוא ממשיך לפורטל. אישור תקף ל-{ACK_VALID_DAYS} יום ואז מתבקש שוב.
+          כל עובד חייב לאשר שקרא כל מסמך שפורסם, לפני שהוא ממשיך לקונסולה. אישור תקף ל-{ACK_VALID_DAYS} יום ואז מתבקש שוב.
           מסמך חדש נשמר כטיוטה עד שלוחצים &quot;פרסום לעובדים&quot;.
         </p>
       </div>

@@ -51,7 +51,7 @@ export default async function PortalLayout({ children }: { children: React.React
               </span>
             )}
             <span>
-              <span className="block font-extrabold text-lg leading-tight">פורטל העובדים</span>
+              <span className="block font-extrabold text-lg leading-tight">הקונסולה</span>
               <span className="block text-xs text-gray-400">100FM · 91FM · 89.1FM</span>
             </span>
           </Link>

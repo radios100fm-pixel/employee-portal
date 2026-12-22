@@ -23,7 +23,7 @@ export default function EmployeeForm({ action, stations, people, employee: e }: 
           <input name="full_name" required defaultValue={e?.full_name} className="input mt-1" />
         </label>
         <label className="block">
-          <span className="text-sm font-medium">מייל (לכניסה לפורטל)</span>
+          <span className="text-sm font-medium">מייל (לכניסה לקונסולה)</span>
           <input name="email" type="email" required dir="ltr" defaultValue={e && hasRealEmail(e.email) ? e.email : ""}
             placeholder={e && !hasRealEmail(e.email) ? "חסר מייל, יש להוסיף" : undefined} className="input mt-1" />
         </label>

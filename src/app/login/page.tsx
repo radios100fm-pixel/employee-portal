@@ -75,7 +75,7 @@ function LoginForm() {
             <span className="on-air-dot" aria-hidden="true" />
             <span className="text-xs font-semibold tracking-widest text-rose-200">ON AIR</span>
           </div>
-          <h1 className="text-2xl font-bold text-center mb-1">פורטל העובדים</h1>
+          <h1 className="text-2xl font-bold text-center mb-1">הקונסולה</h1>
           <p className="text-center text-white/70 mb-6 text-sm">100FM · 91FM · 89.1FM</p>
 
           {step === "email" ? (
