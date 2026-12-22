@@ -64,7 +64,7 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Pr
                   {!p.active && <Tag>לא פעיל</Tag>}
                 </td>
                 <td className="p-3 text-left">
-                  <Link href={`/admin/employees/${p.id}`} className="text-rose-600 hover:underline">עריכה</Link>
+                  <Link href={`/admin/employees/${p.id}`} prefetch={false} className="text-rose-600 hover:underline">עריכה</Link>
                 </td>
               </tr>
             ))}
