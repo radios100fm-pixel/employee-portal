@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
+import InstallApp from "./InstallApp";
 import LoginBackground from "./LoginBackground";
 
 const STATIONS = [
@@ -124,6 +125,8 @@ function LoginForm() {
 
           {error && <p className="mt-4 text-sm text-rose-200 text-center">{error}</p>}
         </div>
+
+        <InstallApp />
       </div>
     </main>
   );

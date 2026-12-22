@@ -66,6 +66,12 @@ starts a new version). The page shows who confirmed and when. Confirmations are 
 Email code (OTP), no passwords. Employees stay signed in for 365 days from the code login, then are asked to log in again
 (the middleware checks the session's sign-in time; auth cookies last 365 days).
 
+## Install on a phone
+
+The login page shows **התקנה לנייד** on phones (hidden on computers and inside the installed app). On Android it opens the
+browser's own install window; on iPhone, where Apple doesn't allow that, it shows the steps (Share → Add to Home Screen).
+The app's name, colours and icons are in `src/app/manifest.ts` and `public/icons/`.
+
 ## Roles
 
 | Flag | Meaning |
