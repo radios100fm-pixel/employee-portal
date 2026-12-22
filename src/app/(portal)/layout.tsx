@@ -18,17 +18,16 @@ export default async function PortalLayout({ children }: { children: React.React
   // Until every published legal document is confirmed (yearly), the portal shows only /legal.
   // Admins can still reach /admin, to fix a document.
   const path = (await headers()).get("x-pathname") ?? "";
-  if (!path.startsWith("/legal") && !(me.is_admin && path.startsWith("/admin"))) {
-    const legal = await myLegalStatus(me.id);
-    if (legal.some((x) => x.state !== "ok")) redirect("/legal");
-  }
+  const legalGate = !path.startsWith("/legal") && !(me.is_admin && path.startsWith("/admin"));
   // Replacement board (לוח שיבוצים): its station's staff and managers see it; a badge counts shifts I haven't confirmed.
   const supabase = await createClient();
-  const [{ data: boardStations }, { count: unseenShifts }] = await Promise.all([
+  const [legal, { data: boardStations }, { count: unseenShifts }] = await Promise.all([
+    legalGate ? myLegalStatus(me.id) : [],
     supabase.from("stations").select("id, approver_id").in("id", BOARD_STATIONS),
     supabase.from("shift_replacements").select("id", { count: "exact", head: true })
       .eq("replacement_id", me.id).is("seen_at", null).gte("on_date", ilToday()),
   ]);
+  if (legal.some((x) => x.state !== "ok")) redirect("/legal");
   const showBoard = (boardStations ?? []).some((s) => canViewBoard(me, s.id, s.approver_id)) || (unseenShifts ?? 0) > 0;
   const logo = stationLogo(me.station_id);
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
