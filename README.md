@@ -44,6 +44,16 @@ sent straight to finance; 89.1FM: one station approver), who may edit each stati
 finance team the approved days off and sick / reserve-duty days that fall in that month, with an Excel (CSV) file.
 Finance can also view any month, download it or send it again under **דוח חודשי**.
 
+## Hours reports
+
+Employees ticked **שכר שעתי** (under **עובדים**) get **דוח שעות**: entry and exit times per day, from 4 months back to 2 months
+ahead, saved while typing. The report goes to the direct manager (none set: the station's approver, otherwise the CEO), who
+approves it or returns it with a reason. On approval the station's finance mailboxes get an email with a printable A4 PDF
+(`src/lib/hours-pdf.ts`). All past reports are kept; finance, admins and the CEO see every month under **כל דוחות השעות**.
+
+`/api/cron/hours-reports` runs daily (vercel.json, 20:00 UTC). On the last day of the month (Israel time) it sends every filled
+report that wasn't sent yet, and reminds hourly employees whose month is empty. It also retries finance emails that failed.
+
 ## Legal documents
 
 Admins add documents under **נהלים ואישורים** (text, a PDF, or both). A new document is a draft until it's published.
@@ -64,6 +74,7 @@ Email code (OTP), no passwords. Employees stay signed in for 365 days from the c
 | `is_senior` | Senior management: day-off goes straight to the CEO |
 | `is_ceo` | Final approver (only one) |
 | `is_finance` | Read-only access to day-off records and finance documents |
+| `is_hourly` | Paid by the hour: fills the monthly hours report |
 | `is_admin` | Manages employees and announcements |
 | `schedule_editor_stations` | Stations whose schedule this person may edit |
 

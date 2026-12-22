@@ -17,6 +17,10 @@ const services: { href: string; title: string; text: string; cta: string; icon: 
   { href: "/schedule", title: "לוח שידורים", text: "הלוח השבועי של 100FM, 91FM ו-89.1FM", cta: "ללוח", icon: "schedule", tile: "bg-indigo-100 text-indigo-700", ready: true },
 ];
 
+const hoursService: (typeof services)[number] = {
+  href: "/hours", title: "דוח שעות", text: "מילוי שעות העבודה החודשיות ושליחה לאישור", cta: "לדוח החודש", icon: "clock", tile: "bg-amber-100 text-amber-700", ready: true,
+};
+
 export default async function Home() {
   const me = await requireProfile();
   const supabase = await createClient();
@@ -134,7 +138,7 @@ export default async function Home() {
       </section>
 
       <section className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
-        {services.map((s) => {
+        {(me.is_hourly ? [hoursService, ...services] : services).map((s) => {
           const body = (
             <>
               <span className={`h-11 w-11 rounded-2xl flex items-center justify-center ${s.tile}`}><Icon name={s.icon} /></span>

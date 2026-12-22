@@ -43,7 +43,7 @@ export default function EmployeeForm({ action, stations, people, employee: e }: 
           </select>
         </label>
         <label className="block sm:col-span-2">
-          <span className="text-sm font-medium">מנהל/ת ישיר/ה (מאשר/ת ראשון/ה)</span>
+          <span className="text-sm font-medium">מנהל/ת ישיר/ה (מאשר/ת ראשון/ה, וגם את דוח השעות)</span>
           <select name="manager_id" defaultValue={e?.manager_id ?? ""} className="input mt-1">
             <option value="">ללא</option>
             {people.filter((p) => p.id !== e?.id).map((p) => (
@@ -58,6 +58,7 @@ export default function EmployeeForm({ action, stations, people, employee: e }: 
         <Check name="is_senior" label="הנהלה בכירה (בקשות חופשה עוברות ישר למנכ״ל)" checked={e?.is_senior} />
         <Check name="is_ceo" label="מנכ״ל (אישור סופי לכל בקשות החופשה)" checked={e?.is_ceo} />
         <Check name="is_finance" label="כספים (צפייה בבקשות החופשה ובמסמכים)" checked={e?.is_finance} />
+        <Check name="is_hourly" label="שכר שעתי (מציג לעובד/ת את דוח השעות החודשי)" checked={e?.is_hourly} />
         <Check name="is_admin" label="מנהל מערכת (ניהול עובדים והודעות)" checked={e?.is_admin} />
         {e && <Check name="active" label="פעיל (ביטול הסימון חוסם כניסה)" checked={e.active} />}
       </fieldset>

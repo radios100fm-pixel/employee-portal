@@ -18,6 +18,7 @@ export type Profile = {
   is_ceo: boolean;
   is_admin: boolean;
   is_finance: boolean;
+  is_hourly: boolean; // paid by the hour: fills a monthly hours report
   schedule_editor_stations: string[];
   signature: string | null;
   birthday: string | null;

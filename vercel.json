@@ -3,6 +3,7 @@
   "regions": ["fra1"],
   "crons": [
     { "path": "/api/cron/monthly-report", "schedule": "0 16 * * *" },
-    { "path": "/api/cron/shift-reminders", "schedule": "0 15 * * *" }
+    { "path": "/api/cron/shift-reminders", "schedule": "0 15 * * *" },
+    { "path": "/api/cron/hours-reports", "schedule": "0 20 * * *" }
   ]
 }
