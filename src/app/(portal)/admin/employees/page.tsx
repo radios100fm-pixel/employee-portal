@@ -59,6 +59,7 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Pr
                   {p.is_ceo && <Tag>מנכ״ל</Tag>}
                   {p.is_senior && <Tag>הנהלה בכירה</Tag>}
                   {p.is_finance && <Tag>כספים</Tag>}
+                  {p.is_hourly && <Tag>שעתי</Tag>}
                   {p.is_admin && <Tag>מנהל מערכת</Tag>}
                   {p.schedule_editor_stations.length > 0 && <Tag>עורך לוח</Tag>}
                   {!p.active && <Tag>לא פעיל</Tag>}

@@ -21,14 +21,18 @@ export default async function PortalLayout({ children }: { children: React.React
   const legalGate = !path.startsWith("/legal") && !(me.is_admin && path.startsWith("/admin"));
   // Replacement board (לוח שיבוצים): its station's staff and managers see it; a badge counts shifts I haven't confirmed.
   const supabase = await createClient();
-  const [legal, { data: boardStations }, { count: unseenShifts }] = await Promise.all([
+  const [legal, { data: boardStations }, { count: unseenShifts }, { data: hoursToMe }] = await Promise.all([
     legalGate ? myLegalStatus(me.id) : [],
     supabase.from("stations").select("id, approver_id").in("id", BOARD_STATIONS),
     supabase.from("shift_replacements").select("id", { count: "exact", head: true })
       .eq("replacement_id", me.id).is("seen_at", null).gte("on_date", ilToday()),
+    supabase.from("hours_reports").select("status").eq("manager_id", me.id).neq("status", "draft"),
   ]);
   if (legal.some((x) => x.state !== "ok")) redirect("/legal");
   const showBoard = (boardStations ?? []).some((s) => canViewBoard(me, s.id, s.approver_id)) || (unseenShifts ?? 0) > 0;
+  // Hours reports: hourly employees, whoever approves them, and finance / admins.
+  const hoursPending = (hoursToMe ?? []).filter((r) => r.status === "pending").length;
+  const showHours = me.is_hourly || me.is_finance || me.is_admin || (hoursToMe ?? []).length > 0;
   const logo = stationLogo(me.station_id);
   const initials = me.full_name.split(" ").map((w) => w[0]).join("").slice(0, 2);
   return (
@@ -55,6 +59,12 @@ export default async function PortalLayout({ children }: { children: React.React
             <NavLink href="/" icon="home">ראשי</NavLink>
             <NavLink href="/dayoff" icon="dayoff">חופשות</NavLink>
             <NavLink href="/finance" icon="finance">מסמכים לכספים</NavLink>
+            {showHours && (
+              <NavLink href="/hours" icon="clock">
+                דוח שעות
+                {hoursPending > 0 && <span className="rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold px-1.5 leading-5" aria-label={`${hoursPending} ממתינים לאישור`}>{hoursPending}</span>}
+              </NavLink>
+            )}
             <NavLink href="/schedule" icon="schedule">לוח שידורים</NavLink>
             {showBoard && (
               <NavLink href="/board" icon="swap">

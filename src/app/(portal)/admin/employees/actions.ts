@@ -18,6 +18,7 @@ function readForm(form: FormData) {
     is_ceo: form.get("is_ceo") === "on",
     is_admin: form.get("is_admin") === "on",
     is_finance: form.get("is_finance") === "on",
+    is_hourly: form.get("is_hourly") === "on",
     schedule_editor_stations: form.getAll("schedule_editor_stations").map(String),
     active: form.get("active_present") ? form.get("active") === "on" : true,
   };
