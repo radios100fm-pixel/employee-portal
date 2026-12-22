@@ -36,7 +36,7 @@ export default function DocForm({ doc }: { doc?: LegalDocument }) {
         <input name="title" required defaultValue={doc?.title} className="input mt-1" placeholder="למשל: הודעה על מצלמות במשרדים" />
       </label>
       <label className="block">
-        <span className="text-sm font-medium">נוסח המסמך (מוצג לעובד בפורטל)</span>
+        <span className="text-sm font-medium">נוסח המסמך (מוצג לעובד בקונסולה)</span>
         <textarea name="body" rows={8} defaultValue={doc?.body} className="input mt-1" placeholder="אפשר להדביק כאן את הטקסט, לצרף PDF, או את שניהם" />
       </label>
       <div className="space-y-1">

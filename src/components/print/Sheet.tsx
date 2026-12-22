@@ -21,7 +21,7 @@ export function Sheet({ logo, stationName, title, formNo, children }: {
       </header>
       <div className="flex-1 flex flex-col gap-6">{children}</div>
       <footer className="border-t border-gray-300 pt-2 text-[11px] text-gray-500 flex justify-between">
-        <span>הופק מפורטל העובדים · {fmtDateTime(new Date().toISOString())}</span>
+        <span>הופק מהקונסולה · {fmtDateTime(new Date().toISOString())}</span>
         <span>לתיק האישי</span>
       </footer>
     </article>

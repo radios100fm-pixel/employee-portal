@@ -76,7 +76,7 @@ export async function sendToFinance(admin: Admin, r: HoursReport) {
 ${corrected ? "<p><b>זהו דוח מתוקן, והוא מחליף את הדוח שנשלח קודם.</b></p>" : ""}
 <p>סה״כ: <b>${fmtMinutes(r.total_minutes)} שעות</b> (${fmtDecimal(r.total_minutes)} בעשרוני) ב-${workDays(r.entries)} ימי עבודה.</p>
 <p>הדוח המלא להדפסה מצורף כקובץ PDF.</p>
-<p>${button(appUrl(`/hours/${r.id}`), "לצפייה בפורטל")}</p>`,
+<p>${button(appUrl(`/hours/${r.id}`), "לצפייה בקונסולה")}</p>`,
       attachments: [{ filename: `דוח שעות ${employee.full_name} ${r.month}.pdf`, content: pdf, contentType: "application/pdf" }],
     });
     if (ok) await admin.from("hours_reports").update({ finance_pending: false, finance_sent_at: new Date().toISOString() }).eq("id", r.id);

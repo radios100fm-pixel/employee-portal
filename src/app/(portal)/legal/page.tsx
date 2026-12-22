@@ -31,7 +31,7 @@ export default async function LegalPage() {
         <h1 className="text-2xl font-bold">נהלים ומסמכים</h1>
         {pending.length > 0 ? (
           <p className="mt-1 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">
-            לפני שממשיכים לפורטל, יש לקרוא ולאשר {pending.length === 1 ? "את המסמך" : `את ${pending.length} המסמכים`} שלמטה. האישור נשמר לשנה.
+            לפני שממשיכים לקונסולה, יש לקרוא ולאשר {pending.length === 1 ? "את המסמך" : `את ${pending.length} המסמכים`} שלמטה. האישור נשמר לשנה.
           </p>
         ) : (
           <p className="text-sm text-slate-500">כל המסמכים אושרו. אפשר לחזור ולקרוא אותם כאן בכל זמן.</p>

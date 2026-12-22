@@ -228,7 +228,7 @@ function EditDialog({ editing, rep, staff, onClose, onSaved }: {
           <select className="input" value={who} onChange={(e) => setWho(e.target.value)} autoFocus>
             <option value="">בחירה…</option>
             {staff.map((p) => <option key={p.id} value={p.id}>{p.full_name}</option>)}
-            <option value={OTHER}>מישהו אחר (בלי משתמש בפורטל)</option>
+            <option value={OTHER}>מישהו אחר (בלי משתמש בקונסולה)</option>
           </select>
         </label>
         {who === OTHER && (
@@ -241,7 +241,7 @@ function EditDialog({ editing, rep, staff, onClose, onSaved }: {
           <span className="text-sm font-medium">הערה <span className="text-gray-400 font-normal">(לא חובה)</span></span>
           <input className="input" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="למשל: מחלה, יום חופש" />
         </label>
-        {who && who !== OTHER && <p className="text-xs text-gray-500">המחליף/ה יקבל/ו מייל והודעה בפורטל, ותזכורת יום לפני.</p>}
+        {who && who !== OTHER && <p className="text-xs text-gray-500">המחליף/ה יקבל/ו מייל והודעה בקונסולה, ותזכורת יום לפני.</p>}
         {error && <p className="text-sm text-rose-700">{error}</p>}
         <div className="flex flex-wrap gap-2 pt-1">
           <button className="btn-primary" disabled={pending || !who || (who === OTHER && !name.trim())} onClick={save}>שמירה</button>
