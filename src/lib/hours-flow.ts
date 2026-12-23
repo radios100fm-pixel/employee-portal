@@ -10,6 +10,10 @@ import type { Profile, Station } from "./types";
 
 type Admin = ReturnType<typeof createAdminClient>;
 
+/** The manager's notes as an email paragraph; empty when there are none. */
+const managerNotesHtml = (r: HoursReport) =>
+  r.manager_notes ? `<p><b>הערות המנהל/ת:</b> ${esc(r.manager_notes).replace(/\r?\n/g, "<br>")}</p>` : "";
+
 const first = (p: Pick<Profile, "full_name">) => esc(p.full_name.split(" ")[0]);
 
 async function getActive(admin: Admin, id: string | null) {
@@ -75,6 +79,7 @@ export async function sendToFinance(admin: Admin, r: HoursReport) {
       html: `<p>דוח השעות של <b>${esc(employee.full_name)}</b> (${esc(station.name)}) ל${monthLabel(r.month)} אושר${mgr ? ` על ידי ${esc(mgr.full_name)}` : ""}.</p>
 ${corrected ? "<p><b>זהו דוח מתוקן, והוא מחליף את הדוח שנשלח קודם.</b></p>" : ""}
 <p>סה״כ: <b>${fmtMinutes(r.total_minutes)} שעות</b> (${fmtDecimal(r.total_minutes)} בעשרוני) ב-${workDays(r.entries)} ימי עבודה.</p>
+${managerNotesHtml(r)}
 <p>הדוח המלא להדפסה מצורף כקובץ PDF.</p>
 <p>${button(appUrl(`/hours/${r.id}`), "לצפייה בקונסולה")}</p>`,
       attachments: [{ filename: `דוח שעות ${employee.full_name} ${r.month}.pdf`, content: pdf, contentType: "application/pdf" }],
@@ -97,6 +102,7 @@ export async function mailDecision(admin: Admin, r: HoursReport, approved: boole
     subject: approved ? `דוח השעות שלך אושר – ${monthLabel(r.month)}` : `דוח השעות שלך הוחזר לתיקון – ${monthLabel(r.month)}`,
     html: approved
       ? `<p>שלום ${first(employee)},</p><p>דוח השעות שלך ל${monthLabel(r.month)} אושר (${fmtMinutes(r.total_minutes)} שעות) והועבר להנהלת החשבונות.</p>
+${managerNotesHtml(r)}
 <p>${button(appUrl(`/hours/${r.id}`), "לצפייה בדוח")}</p>`
       : `<p>שלום ${first(employee)},</p><p>דוח השעות שלך ל${monthLabel(r.month)} הוחזר לתיקון.</p><p>סיבה: ${esc(r.reject_reason ?? "")}</p>
 <p>${button(appUrl(`/hours?month=${r.month}`), "לתיקון ושליחה מחדש")}</p>`,
