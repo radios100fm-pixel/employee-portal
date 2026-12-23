@@ -65,6 +65,11 @@ export default async function HoursDetail({ params, searchParams }: {
               <input type="hidden" name="id" value={r.id} />
               <input type="hidden" name="decision" value="approve" />
               <input type="hidden" name="submitted_at" value={r.submitted_at ?? ""} />
+              <label className="block text-sm font-semibold">
+                הערות שלך (לא חובה)
+                <textarea name="manager_notes" rows={2} maxLength={300} className="input mt-1.5 bg-gray-50 font-normal" />
+                <span className="mt-1 block font-normal text-gray-500">ההערות יופיעו בדוח, ויישלחו לעובד/ת ולהנהלת החשבונות.</span>
+              </label>
               {(!me.signature || sp.sign) && (
                 <div>
                   <div className="text-sm font-semibold mb-1.5">חתימה (נשמרת, ובפעם הבאה האישור בלחיצה אחת)</div>

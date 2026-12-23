@@ -82,9 +82,10 @@ export async function decideHours(form: FormData) {
     const signature = validSig(formSig) ? formSig : me.signature;
     if (!signature) redirect(`/hours/${id}?sign=1`);
     if (validSig(formSig) && formSig !== me.signature) await admin.from("profiles").update({ signature: formSig }).eq("id", me.id);
+    const managerNotes = String(form.get("manager_notes") || "").trim().slice(0, 300) || null;
     // submitted_at: what is approved is exactly the version the manager was looking at.
     const { data } = await admin.from("hours_reports")
-      .update({ status: "approved", manager_signature: signature, decided_at: now, finance_pending: true })
+      .update({ status: "approved", manager_signature: signature, manager_notes: managerNotes, decided_at: now, finance_pending: true })
       .eq("id", id).eq("manager_id", me.id).eq("status", "pending").eq("submitted_at", String(form.get("submitted_at"))).select("*").maybeSingle();
     if (data) {
       await sendToFinance(admin, data as HoursReport);
@@ -94,7 +95,7 @@ export async function decideHours(form: FormData) {
     const reason = String(form.get("reason") || "").trim().slice(0, 500);
     if (!reason) redirect(`/hours/${id}?reject=1`);
     const { data } = await admin.from("hours_reports")
-      .update({ status: "rejected", reject_reason: reason, manager_signature: null, decided_at: now, finance_pending: false })
+      .update({ status: "rejected", reject_reason: reason, manager_signature: null, manager_notes: null, decided_at: now, finance_pending: false })
       .eq("id", id).eq("manager_id", me.id).in("status", ["pending", "approved"]).select("*").maybeSingle();
     if (data) await mailDecision(admin, data as HoursReport, false);
   }

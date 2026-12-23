@@ -19,6 +19,7 @@ export type HoursReport = {
   submitted_at: string | null;
   manager_id: string | null;
   manager_signature: string | null;
+  manager_notes: string | null; // written on approval
   decided_at: string | null;
   reject_reason: string | null;
   finance_sent_at: string | null;

@@ -33,7 +33,8 @@ export default function HoursTable({ r }: { r: HoursReport }) {
         <span className="text-sm text-gray-300">{fmtDecimal(r.total_minutes)} בעשרוני · {workDays(r.entries)} ימי עבודה</span>
       </div>
       {missing > 0 && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">ב-{missing} משמרות חסרה שעת כניסה או יציאה, והן לא נספרו בסה״כ.</p>}
-      {r.notes && <p className="rounded-xl bg-gray-50 px-4 py-3 text-sm whitespace-pre-line">הערות: {r.notes}</p>}
+      {r.notes && <p className="rounded-xl bg-gray-50 px-4 py-3 text-sm whitespace-pre-line"><b>הערות העובד/ת:</b> {r.notes}</p>}
+      {r.manager_notes && <p className="rounded-xl bg-green-50 px-4 py-3 text-sm whitespace-pre-line"><b>הערות המנהל/ת:</b> {r.manager_notes}</p>}
     </div>
   );
 }

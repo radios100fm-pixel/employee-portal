@@ -46,6 +46,28 @@ export async function hoursPdf({ report: r, employee, station, manager }: HoursP
     visual.forEach((c, i) => { doc.text(c, at, y, { lineBreak: false }); at += widths[i]; });
   };
 
+  /** Splits a note into lines that fit the page width. */
+  const wrap = (s: string, size: number, bold: boolean) => {
+    doc.font(bold ? "b" : "r").fontSize(size);
+    const lines: string[] = [];
+    for (const word of s.replace(/\s+/g, " ").trim().split(" ")) {
+      const longer = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+      if (lines.length && doc.widthOfString(longer) <= W) lines[lines.length - 1] = longer;
+      else lines.push(word);
+    }
+    return lines;
+  };
+
+  // Notes go between the total and the signatures; their height is needed first, to size the table rows.
+  const missing = incompleteCount(r.entries);
+  const NOTE_H = 12.5;
+  const notes: { line: string; bold: boolean; color?: string }[] = [
+    ...(missing ? [{ line: `שימו לב: ב-${missing} משמרות חסרה שעה, והן לא נספרו בסה״כ.`, bold: true, color: "#b91c1c" }] : []),
+    ...(r.notes ? wrap(`הערות העובד/ת: ${r.notes}`, 9, false).map((line) => ({ line, bold: false })) : []),
+    ...(r.manager_notes ? wrap(`הערות המנהל/ת: ${r.manager_notes}`, 9, true).map((line) => ({ line, bold: true })) : []),
+  ];
+  const notesH = Math.max(17, notes.length * NOTE_H + 5);
+
   // Header
   const right = PAGE_W - M;
   text(station, right, 34, { size: 10, color: GRAY });
@@ -64,7 +86,7 @@ export async function hoursPdf({ report: r, employee, station, manager }: HoursP
   for (const c of cols) { const x = edges[edges.length - 1]; centers.push(x - (c.w * W) / 2); edges.push(x - c.w * W); }
 
   const rows = reportRows(r.month, r.entries);
-  const bottom = PAGE_H - 172; // room for the total, notes and signatures
+  const bottom = PAGE_H - 155 - notesH; // room for the total, notes and signatures
   let y = 108;
   const rowH = Math.max(13, Math.min(17, (bottom - y) / (rows.length + 1)));
   const drawRow = (cells: string[], o: { bold?: boolean; fill?: string; color?: string } = {}) => {
@@ -93,10 +115,8 @@ export async function hoursPdf({ report: r, employee, station, manager }: HoursP
   text(`סה״כ שעות: ${fmtMinutes(r.total_minutes)}`, right - 10, y + 3, { size: 12.5, bold: true, color: "#ffffff" });
   text(`${fmtDecimal(r.total_minutes)} שעות (עשרוני) · ${workDays(r.entries)} ימי עבודה`, M + 10, y + 5, { size: 10, color: "#ffffff", align: "left" });
   y += 29;
-  const missing = incompleteCount(r.entries);
-  if (missing) text(`שימו לב: ב-${missing} משמרות חסרה שעה, והן לא נספרו בסה״כ.`, right, y, { size: 9, color: "#b91c1c", bold: true });
-  if (r.notes) text(`הערות: ${r.notes.replace(/\s+/g, " ")}`, missing ? right - 270 : right, y, { size: 9, max: missing ? W - 270 : W });
-  y += 17;
+  notes.forEach((n, i) => text(n.line, right, y + i * NOTE_H, { size: 9, bold: n.bold, color: n.color, max: W }));
+  y += notesH;
 
   // Signatures
   const boxW = (W - 14) / 2;
