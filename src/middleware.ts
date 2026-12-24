@@ -23,12 +23,7 @@ export async function middleware(request: NextRequest) {
   if (path.startsWith("/api/cron/") || path.startsWith("/api/calendar/")) {
     return NextResponse.next();
   }
-  // Pages read the path (e.g. the portal layout, to skip the legal-documents gate on /legal itself).
-  const next = () => {
-    const headers = new Headers(request.headers);
-    headers.set("x-pathname", path);
-    return NextResponse.next({ request: { headers } });
-  };
+  const next = () => NextResponse.next({ request: { headers: new Headers(request.headers) } });
   let response = next();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
