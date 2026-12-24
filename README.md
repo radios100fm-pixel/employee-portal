@@ -56,10 +56,12 @@ report that wasn't sent yet, and reminds hourly employees whose month is empty. 
 
 ## Legal documents
 
-Admins add documents under **נהלים ואישורים** (text, a PDF, or both). A new document is a draft until it's published.
-Every employee must tick "I read and understood" each published document before using the portal; a confirmation is
-valid for 365 days and for the document's current version (editing with "ask everyone again", or the reconfirm button,
-starts a new version). The page shows who confirmed and when. Confirmations are never edited or deleted.
+Admins add documents under **נהלים ואישורים** (a short summary, the text, a PDF, or any of them). A new document is a draft until it's published.
+Every employee is asked to read each published document and tick "קראתי את המסמך". The portal is never locked: a card on
+the home page and a badge in the menu remind until everything is read. A confirmation is valid for 365 days and for the
+document's current version (editing with "ask everyone again", or the reconfirm button, starts a new version). The admin
+page shows who confirmed and when, and warns about places in a text that still need filling in. Confirmations are never
+edited or deleted. Text formatting: see `src/components/DocText.tsx`.
 
 ## Login
 
