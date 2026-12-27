@@ -233,7 +233,10 @@ export default function ScheduleEditor({ stationId, initial, canEdit, today, now
           <div className="flex min-w-[860px] relative">
             <div className="w-12 flex-none">
               {Array.from({ length: 24 }, (_, h) => (
-                <div key={h} style={{ height: HOUR }} className="text-[11px] text-gray-400 -mt-1.5" dir="ltr">{String(h).padStart(2, "0")}:00</div>
+                // Shift the text only: a negative margin on the row adds up hour after hour and drifts from the shows.
+                <div key={h} style={{ height: HOUR }} className="text-[11px] leading-none text-gray-400" dir="ltr">
+                  <span className={`relative block ${h === 0 ? "" : "-top-[5px]"}`}>{String(h).padStart(2, "0")}:00</span>
+                </div>
               ))}
             </div>
             {byDay.map((list, day) => (
