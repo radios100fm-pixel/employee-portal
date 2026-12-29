@@ -28,6 +28,9 @@ export type HoursReport = {
   updated_at: string;
 };
 
+/** What the form exchanges with the server. version = when this copy was stored. */
+export type HoursSaved = { entries: HoursEntry[]; notes: string; status: HoursStatus; version: string };
+
 export const HOURS_STATUS: Record<HoursStatus, { label: string; cls: string }> = {
   draft: { label: "טיוטה", cls: "bg-gray-100 text-gray-600" },
   pending: { label: "ממתין לאישור", cls: "bg-amber-100 text-amber-800" },
