@@ -36,8 +36,13 @@ export default function DocForm({ doc }: { doc?: LegalDocument }) {
         <input name="title" required defaultValue={doc?.title} className="input mt-1" placeholder="למשל: הודעה על מצלמות במשרדים" />
       </label>
       <label className="block">
+        <span className="text-sm font-medium">בקצרה: על מה המסמך (שורה לכל נקודה, מוצג לעובד לפני הנוסח המלא)</span>
+        <textarea name="summary" rows={3} defaultValue={doc?.summary} className="input mt-1" />
+      </label>
+      <label className="block">
         <span className="text-sm font-medium">נוסח המסמך (מוצג לעובד בקונסולה)</span>
         <textarea name="body" rows={8} defaultValue={doc?.body} className="input mt-1" placeholder="אפשר להדביק כאן את הטקסט, לצרף PDF, או את שניהם" />
+        <span className="text-xs text-slate-500">כותרת: שורה שמתחילה ב-## (כותרת משנה: ###). נקודה ברשימה: שורה שמתחילה ב- -</span>
       </label>
       <div className="space-y-1">
         <span className="text-sm font-medium">קובץ PDF (לא חובה)</span>

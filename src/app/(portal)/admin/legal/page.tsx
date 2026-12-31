@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
-import { ackState, validUntil, ACK_VALID_DAYS } from "@/lib/legal";
+import { ackState, openBlanks, validUntil, ACK_VALID_DAYS } from "@/lib/legal";
 import { fmtDate, fmtDateTime } from "@/lib/dayoff";
 import type { LegalAck, LegalDocument, Profile, Station } from "@/lib/types";
 import DocForm from "./DocForm";
@@ -27,7 +28,8 @@ export default async function AdminLegalPage() {
       <div>
         <h1 className="text-2xl font-bold">נהלים ואישורי קריאה</h1>
         <p className="text-sm text-slate-500">
-          כל עובד חייב לאשר שקרא כל מסמך שפורסם, לפני שהוא ממשיך לקונסולה. אישור תקף ל-{ACK_VALID_DAYS} יום ואז מתבקש שוב.
+          כל עובד מתבקש לקרוא כל מסמך שפורסם ולסמן שקרא. הקונסולה לא ננעלת: תזכורת מופיעה בדף הבית ובתפריט עד שהכל נקרא.
+          אישור תקף ל-{ACK_VALID_DAYS} יום ואז מתבקש שוב. כאן רואים מי עוד לא אישר.
           מסמך חדש נשמר כטיוטה עד שלוחצים &quot;פרסום לעובדים&quot;.
         </p>
       </div>
@@ -40,6 +42,7 @@ export default async function AdminLegalPage() {
           if (!cur || cur.acknowledged_at < x.acknowledged_at) byUser.set(x.user_id, x);
         }
         const rows = people.map((pp) => ({ pp, last: byUser.get(pp.id), state: ackState(doc, byUser.get(pp.id)) }));
+        const blanks = openBlanks(doc.body);
         const ok = rows.filter((r) => r.state === "ok").length;
         return (
           <section key={doc.id} className="card space-y-4">
@@ -53,6 +56,7 @@ export default async function AdminLegalPage() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
+                <Link href={`/legal/${doc.id}`} className="btn-secondary">איך העובד רואה</Link>
                 <form action={setPublished}>
                   <input type="hidden" name="id" value={doc.id} />
                   <input type="hidden" name="published" value={doc.published ? "0" : "1"} />
@@ -72,6 +76,12 @@ export default async function AdminLegalPage() {
                 )}
               </div>
             </div>
+
+            {blanks.length > 0 && (
+              <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                לפני הפרסום, יש במסמך מקומות שצריך למלא: {blanks.join(" · ")}
+              </p>
+            )}
 
             <details>
               <summary className="cursor-pointer text-sm font-medium text-rose-700">עריכת המסמך</summary>

@@ -16,6 +16,7 @@ export async function saveLegalDoc(form: FormData) {
   const id = String(form.get("id") || "");
   const title = String(form.get("title") || "").trim();
   const body = String(form.get("body") || "").trim();
+  const summary = String(form.get("summary") || "").trim();
   const filePath = String(form.get("file_path") || "") || null;
   const fileName = String(form.get("file_name") || "") || null;
   const removeFile = form.get("remove_file") === "on";
@@ -24,12 +25,12 @@ export async function saveLegalDoc(form: FormData) {
 
   if (!id) {
     const { count } = await supabase.from("legal_documents").select("id", { count: "exact", head: true });
-    await supabase.from("legal_documents").insert({ title, body, file_path: filePath, file_name: fileName, sort: count ?? 0 });
+    await supabase.from("legal_documents").insert({ title, summary, body, file_path: filePath, file_name: fileName, sort: count ?? 0 });
     return done();
   }
   const { data: cur } = await supabase.from("legal_documents").select("*").eq("id", id).single();
   if (!cur) return;
-  const patch: Record<string, unknown> = { title, body, updated_at: new Date().toISOString() };
+  const patch: Record<string, unknown> = { title, summary, body, updated_at: new Date().toISOString() };
   if (filePath) Object.assign(patch, { file_path: filePath, file_name: fileName });
   else if (removeFile) Object.assign(patch, { file_path: null, file_name: null });
   if (form.get("reconfirm") === "on") patch.version = cur.version + 1;

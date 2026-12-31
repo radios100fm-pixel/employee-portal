@@ -5,6 +5,7 @@ import { isBirthdayToday } from "@/lib/birthday";
 import AckShiftButton from "@/components/AckShiftButton";
 import { dateLabel, ilToday, shiftTime, type ShiftReplacement } from "@/lib/shifts";
 import { requireProfile } from "@/lib/session";
+import { myLegalStatus } from "@/lib/legal";
 import { createClient } from "@/lib/supabase/server";
 import { onAirNow, fmtTime, israelNow, DAYS, type WeekSchedule } from "@/lib/schedule";
 import type { Announcement, Profile, ShowRow, Station } from "@/lib/types";
@@ -26,7 +27,7 @@ export default async function Home() {
   const supabase = await createClient();
   const today = new Date().toISOString().slice(0, 10);
 
-  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }, { data: colleagues }, { data: myShiftRows }] = await Promise.all([
+  const [{ data: announcements }, { data: station }, { data: stations }, { data: showRows }, { data: colleagues }, { data: myShiftRows }, legal] = await Promise.all([
     supabase
       .from("announcements")
       .select("*")
@@ -39,7 +40,9 @@ export default async function Home() {
     supabase.from("profiles").select("id, full_name, birthday").eq("station_id", me.station_id).eq("active", true).not("birthday", "is", null),
     supabase.from("shift_replacements").select("*").eq("replacement_id", me.id).gte("on_date", ilToday())
       .order("on_date").order("start_min").limit(6),
+    myLegalStatus(me.id),
   ]);
+  const toRead = legal.filter((x) => x.state !== "ok").length;
   const myBirthday = isBirthdayToday(me.birthday);
   const celebrating = ((colleagues ?? []) as Pick<Profile, "id" | "full_name" | "birthday">[])
     .filter((p) => p.id !== me.id && isBirthdayToday(p.birthday));
@@ -136,6 +139,17 @@ export default async function Home() {
           </div>
         )}
       </section>
+
+      {toRead > 0 && (
+        <Link href="/legal" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[20px] border border-sky-200 bg-sky-50 px-5 py-4 hover:border-sky-300 transition">
+          <span className="h-11 w-11 flex-none rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center"><Icon name="book" /></span>
+          <span className="flex-[1_1_220px]">
+            <span className="block font-bold text-sky-950">{toRead === 1 ? "מסמך אחד מחכה לקריאה שלך" : `${toRead} מסמכים מחכים לקריאה שלך`}</span>
+            <span className="block text-sm text-sky-900/80">נהלים וזכויות עובדים. בקצב שלך, אפשר אחד בכל פעם.</span>
+          </span>
+          <span className="text-sm font-semibold text-sky-800">לקריאה ←</span>
+        </Link>
+      )}
 
       <section className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
         {(me.is_hourly ? [hoursService, ...services] : services).map((s) => {

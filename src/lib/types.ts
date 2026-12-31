@@ -93,6 +93,7 @@ export type ApprovalMode = "chain" | "none" | "single";
 export type LegalDocument = {
   id: string;
   title: string;
+  summary: string; // what it's about, one short line per point
   body: string;
   file_path: string | null;
   file_name: string | null;

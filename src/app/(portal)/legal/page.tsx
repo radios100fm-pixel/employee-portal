@@ -1,78 +1,81 @@
+import Link from "next/link";
+import Icon from "@/components/Icon";
 import { requireProfile } from "@/lib/session";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { myLegalStatus, validUntil, type AckState } from "@/lib/legal";
-import { fmtDate, fmtDateTime } from "@/lib/dayoff";
-import { acknowledge } from "./actions";
+import { createClient } from "@/lib/supabase/server";
+import { myLegalStatus, readingMinutes, type AckState } from "@/lib/legal";
+import { fmtDate } from "@/lib/dayoff";
+import type { LegalDocument } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const WHY: Record<Exclude<AckState, "ok">, string> = {
-  missing: "טרם אושר",
-  expired: "עברה שנה מהאישור הקודם, יש לאשר מחדש",
-  new_version: "המסמך עודכן, יש לאשר מחדש",
+const WHY: Partial<Record<AckState, string>> = {
+  expired: "עברה שנה, זמן לרענן",
+  new_version: "המסמך עודכן",
 };
 
-export default async function LegalPage() {
+export default async function LegalPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const me = await requireProfile();
-  const items = await myLegalStatus(me.id);
+  const { saved } = await searchParams;
+  const supabase = await createClient();
+  const [items, { data: texts }] = await Promise.all([
+    myLegalStatus(me.id),
+    supabase.from("legal_documents").select("id, summary, body").eq("published", true),
+  ]);
+  const text = new Map(((texts ?? []) as Pick<LegalDocument, "id" | "summary" | "body">[]).map((t) => [t.id, t]));
+  const total = items.length;
   const pending = items.filter((x) => x.state !== "ok");
-
-  // Short-lived links to the PDFs (the bucket is private).
-  const admin = createAdminClient();
-  const links = new Map<string, string>();
-  await Promise.all(items.filter((x) => x.doc.file_path).map(async ({ doc }) => {
-    const { data } = await admin.storage.from("legal-docs").createSignedUrl(doc.file_path!, 60 * 60);
-    if (data) links.set(doc.id, data.signedUrl);
-  }));
+  const done = total - pending.length;
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="space-y-5 max-w-3xl">
       <div>
         <h1 className="text-2xl font-bold">נהלים ומסמכים</h1>
-        {pending.length > 0 ? (
-          <p className="mt-1 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">
-            לפני שממשיכים לקונסולה, יש לקרוא ולאשר {pending.length === 1 ? "את המסמך" : `את ${pending.length} המסמכים`} שלמטה. האישור נשמר לשנה.
-          </p>
-        ) : (
-          <p className="text-sm text-slate-500">כל המסמכים אושרו. אפשר לחזור ולקרוא אותם כאן בכל זמן.</p>
+        {total === 0 && <p className="mt-1 text-slate-500">אין כרגע מסמכים.</p>}
+        {pending.length > 0 && (
+          <p className="mt-1 text-slate-600">כמה מסמכים שכדאי להכיר. קוראים, מסמנים שקראתם, וזהו. אפשר אחד בכל פעם, מה שסימנתם נשמר.</p>
         )}
       </div>
 
-      {items.length === 0 && <p className="text-slate-500">אין כרגע מסמכים.</p>}
-
-      {items.map(({ doc, last, state }) => (
-        <section key={doc.id} className="card space-y-3">
+      {total > 0 && (
+        <section className="card space-y-3" aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-bold">{doc.title}</h2>
-            {state === "ok" ? (
-              <span className="text-sm text-green-700">✓ אושר ב-{fmtDateTime(last!.acknowledged_at)} · בתוקף עד {fmtDate(validUntil(last!).toISOString().slice(0, 10))}</span>
-            ) : (
-              <span className="text-sm font-medium text-amber-700">{WHY[state]}</span>
-            )}
+            <span className="font-bold">
+              {pending.length === 0 ? "קראת הכל, תודה!" : saved ? "נשמר, תודה!" : "ההתקדמות שלך"}
+            </span>
+            <span className="text-sm text-slate-500">{done} מתוך {total}</span>
           </div>
-          {doc.body && (
-            <div className={`whitespace-pre-line text-[15px] leading-relaxed text-slate-700 ${state === "ok" ? "max-h-40" : "max-h-[60vh]"} overflow-y-auto rounded-lg bg-gray-50 p-4`}>
-              {doc.body}
-            </div>
-          )}
-          {links.get(doc.id) && (
-            <a href={links.get(doc.id)} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-flex">
-              פתיחת המסמך המלא ({doc.file_name || "PDF"})
-            </a>
-          )}
-          {state !== "ok" && (
-            <form action={acknowledge} className="space-y-3 border-t border-gray-100 pt-3">
-              <input type="hidden" name="id" value={doc.id} />
-              <input type="hidden" name="gate" value={pending.length === 1 ? "1" : "0"} />
-              <label className="flex items-start gap-3 text-[15px] font-medium">
-                <input type="checkbox" name="read" required className="mt-1 h-5 w-5 accent-rose-600" />
-                <span>אני, {me.full_name}, קראתי והבנתי את המסמך &quot;{doc.title}&quot;.</span>
-              </label>
-              <button className="btn-primary">אישור</button>
-            </form>
-          )}
+          <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+            <div className="h-full rounded-full bg-green-500" style={{ width: `${(done / total) * 100}%` }} />
+          </div>
+          {pending.length === 0 && <p className="text-sm text-slate-500">המסמכים נשארים כאן, אפשר לחזור אליהם בכל זמן.</p>}
         </section>
-      ))}
+      )}
+
+      <ul className="space-y-3">
+        {items.map(({ doc, last, state }) => {
+          const t = text.get(doc.id);
+          const about = (t?.summary ?? "").split("\n").filter(Boolean)[0];
+          return (
+            <li key={doc.id}>
+              <Link href={`/legal/${doc.id}`} className="card flex items-center gap-4 hover:border-sky-300 transition">
+                <span className={`h-11 w-11 flex-none rounded-2xl flex items-center justify-center ${state === "ok" ? "bg-green-100 text-green-700" : "bg-sky-100 text-sky-700"}`}>
+                  <Icon name={state === "ok" ? "check" : "book"} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold text-gray-900">{doc.title}</span>
+                  {about && <span className="block text-sm text-slate-600">{about}</span>}
+                  <span className="block text-sm text-slate-500">
+                    {state === "ok"
+                      ? `קראת ב-${fmtDate(last!.acknowledged_at.slice(0, 10))}`
+                      : [WHY[state], t?.body && `כ-${readingMinutes(t.body)} דקות קריאה`].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                <span className="flex-none text-sm font-semibold text-sky-800">{state === "ok" ? "לעיון" : "לקריאה"} ←</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
