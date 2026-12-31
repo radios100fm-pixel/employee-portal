@@ -19,12 +19,14 @@ async function getCeo(admin: ReturnType<typeof createAdminClient>) {
   return data as Profile | null;
 }
 
-async function notifyApprover(approver: Profile, employee: Profile, r: DayoffRequest) {
+/** `approvedBy`: the direct manager who already approved, when the request moves on to the CEO. */
+async function notifyApprover(approver: Profile, employee: Profile, r: DayoffRequest, approvedBy?: Profile) {
   await sendMail({
     to: approver.email,
     subject: `בקשת חופשה לאישור – ${employee.full_name}`,
     html: `<p>שלום ${esc(approver.full_name.split(" ")[0])},</p>
 <p><b>${esc(employee.full_name)}</b> ביקש/ה חופשה: <b>${fmtRange(r)}</b> (${fmtDays(r.days)}).</p>
+${approvedBy ? `<p>✓ הבקשה כבר אושרה על ידי המנהל/ת הישיר/ה: <b>${esc(approvedBy.full_name)}</b>.</p>` : ""}
 ${r.notes ? `<p>הערות: ${esc(r.notes)}</p>` : ""}
 <p>${button(appUrl(`/dayoff/${r.id}`), "לאישור הבקשה")}</p>`,
   });
@@ -173,7 +175,7 @@ export async function decideDayoff(form: FormData) {
       status: "pending_ceo", manager_signature: signature, manager_decided_at: now,
     }).eq("id", id).eq("status", "pending_manager");
     const ceo = await getCeo(admin);
-    if (ceo) await notifyApprover(ceo, emp, r);
+    if (ceo) await notifyApprover(ceo, emp, r, me);
   } else {
     // Final approval: CEO in the chain, or the station's single approver.
     const { data: stationRow } = await admin.from("stations").select("*").eq("id", r.station_id).single();

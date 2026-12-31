@@ -71,7 +71,8 @@ export default async function PortalLayout({ children }: { children: React.React
               נהלים
               {toRead > 0 && <span className="rounded-full bg-sky-300 text-sky-950 text-[11px] font-bold px-1.5 leading-5" aria-label={`${toRead} לקריאה`}>{toRead}</span>}
             </NavLink>
-            {(me.is_finance || me.is_admin) && <NavLink href="/reports" icon="finance">דוח חודשי</NavLink>}
+            {me.is_finance && <NavLink href="/archive" icon="archive">ארכיון להדפסה</NavLink>}
+            {me.is_admin && <NavLink href="/reports" icon="finance">דוח חודשי</NavLink>}
             {me.is_admin && <NavLink href="/admin/employees" icon="users">עובדים</NavLink>}
             {me.is_admin && <NavLink href="/admin/announcements" icon="megaphone">הודעות</NavLink>}
             {me.is_admin && <NavLink href="/admin/stations" icon="radio">תחנות</NavLink>}

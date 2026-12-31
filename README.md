@@ -41,15 +41,24 @@ sent straight to finance; 89.1FM: one station approver), who may edit each stati
 ## Monthly report
 
 `/api/cron/monthly-report` runs daily (vercel.json, 16:00 UTC) and on the last day of each month (Israel time) emails each
-finance team the approved days off and sick / reserve-duty days that fall in that month, with an Excel (CSV) file.
-Finance can also view any month, download it or send it again under **דוח חודשי**.
+finance team two separate emails: the approved days off, and the sick / reserve-duty days, that fall in that month, each with
+an Excel (CSV) file. A third email, with all the hours reports in one PDF, goes out from the hours job (below). What failed is
+sent again on the first three days of the next month. `monthly_reports` logs one row per email (`<finance group>:<kind>`).
+Admins can view any month and send the three emails again under **דוח חודשי**.
+
+## Finance archive
+
+**ארכיון להדפסה** (`/archive`) is shown only to `is_finance` people (not to admins who aren't finance): per month, the days off,
+sick / reserve documents, hours reports and 101 forms of the stations whose finance mailboxes include their email
+(`src/lib/finance-access.ts`), each ready to print. It is built live from the portal's records, so corrections show at once.
 
 ## Hours reports
 
 Employees ticked **שכר שעתי** (under **עובדים**) get **דוח שעות**: entry and exit times per day, from 4 months back to 2 months
 ahead, saved while typing. The report goes to the direct manager (none set: the station's approver, otherwise the CEO), who
-approves it or returns it with a reason. On approval the station's finance mailboxes get an email with a printable A4 PDF
-(`src/lib/hours-pdf.ts`). All past reports are kept; finance, admins and the CEO see every month under **כל דוחות השעות**.
+approves it or returns it with a reason. The station's finance mailboxes get one email at the end of the month with all the
+reports in a printable A4 PDF (`src/lib/hours-pdf.ts`), those not approved yet marked as such; a report approved after that
+email is sent on its own right away. All past reports are kept; finance, admins and the CEO see every month under **כל דוחות השעות**.
 
 `/api/cron/hours-reports` runs daily (vercel.json, 20:00 UTC). On the last day of the month (Israel time) it sends every filled
 report that wasn't sent yet, and reminds hourly employees whose month is empty. It also retries finance emails that failed.
