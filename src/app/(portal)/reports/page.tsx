@@ -2,8 +2,7 @@ import { redirect } from "next/navigation";
 import { requireProfile } from "@/lib/session";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { appUrl } from "@/lib/email";
-import { buildReport, hebrewMonth } from "@/lib/report";
+import { MAIL_TITLE, buildReport, hebrewMonth, logKey, type MailKind } from "@/lib/report";
 import { fmtDate, fmtDateTime } from "@/lib/dayoff";
 import type { Station } from "@/lib/types";
 import { sendReportNow } from "./actions";
@@ -12,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const me = await requireProfile();
-  if (!(me.is_finance || me.is_admin)) redirect("/");
+  if (!me.is_admin) redirect(me.is_finance ? "/archive" : "/");
   const sp = await searchParams;
   const month = /^\d{4}-\d{2}$/.test(sp.month ?? "")
     ? sp.month!
@@ -25,14 +24,14 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   ]);
   const groups = [...new Set(((stations ?? []) as Station[]).map((s) => s.finance_group))];
   const admin = createAdminClient();
-  const reports = await Promise.all(groups.map(async (g) => ({ group: g, ...(await buildReport(admin, month, g, appUrl)) })));
+  const reports = await Promise.all(groups.map(async (g) => ({ group: g, ...(await buildReport(admin, month, g)) })));
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold">דוח היעדרויות חודשי</h1>
-          <p className="text-sm text-gray-500">נשלח אוטומטית להנהלת החשבונות ביום האחרון של כל חודש. כל היעדרות נספרת בחודש שבו היא קורית.</p>
+          <p className="text-sm text-gray-500">ביום האחרון של כל חודש יוצאים להנהלת החשבונות שלושה מיילים: ימי חופש, ימי מחלה ומילואים, ודוחות שעות. כל היעדרות נספרת בחודש שבו היא קורית.</p>
         </div>
         <form className="flex items-end gap-2">
           <label className="text-sm font-semibold">חודש<input type="month" name="month" defaultValue={month} className="input mt-1" /></label>
@@ -41,14 +40,17 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       </div>
 
       {reports.map(({ group, rows, stations: st }) => {
-        const wasSent = (sent ?? []).find((x) => x.finance_group === group);
+        const mails = (Object.keys(MAIL_TITLE) as MailKind[]).map((k) => ({
+          k, at: (sent ?? []).find((x) => x.finance_group === logKey(group, k))?.sent_at as string | undefined,
+        }));
+        const wasSent = mails.some((x) => x.at);
         return (
           <section key={group} className="card p-0 overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 border-b border-gray-100">
               <div>
                 <div className="font-bold">{st.map((s) => s.name).join(" + ")} · {hebrewMonth(month)}</div>
                 <div className="text-sm text-gray-500">
-                  {rows.length} רשומות · {wasSent ? `נשלח ${fmtDateTime(wasSent.sent_at)}` : "עוד לא נשלח"}
+                  {rows.length} רשומות · {mails.map((x) => `${MAIL_TITLE[x.k]}: ${x.at ? `נשלח ${fmtDateTime(x.at)}` : "עוד לא נשלח"}`).join(" · ")}
                 </div>
               </div>
               <div className="flex gap-2">
@@ -56,7 +58,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                 <a href={`/reports/csv?month=${month}&group=${group}`} className="btn-secondary">הורדה ל-Excel</a>
                 <form action={sendReportNow}>
                   <input type="hidden" name="month" value={month} />
-                  <button className="btn-primary">{wasSent ? "שליחה שוב" : "שליחה עכשיו"}</button>
+                  <input type="hidden" name="group" value={group} />
+                  <button className="btn-primary">{wasSent ? "שליחת 3 המיילים שוב" : "שליחת 3 המיילים עכשיו"}</button>
                 </form>
               </div>
             </div>

@@ -49,7 +49,7 @@ export default async function HoursDetail({ params, searchParams }: {
           {r.status === "pending" && <li>ממתין לאישור של {manager}</li>}
           {r.status === "approved" && r.decided_at && <li>אושר על ידי {manager}: {fmtDateTime(r.decided_at)}</li>}
           {r.status === "approved" && (
-            <li>{r.finance_pending ? "המייל להנהלת החשבונות עוד לא נשלח, ננסה שוב הערב." : r.finance_sent_at && `נשלח להנהלת החשבונות: ${fmtDateTime(r.finance_sent_at)}`}</li>
+            <li>{r.finance_pending ? "יישלח להנהלת החשבונות במייל של סוף החודש." : r.finance_sent_at && `נשלח להנהלת החשבונות: ${fmtDateTime(r.finance_sent_at)}`}</li>
           )}
         </ul>
         {r.status === "rejected" && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">הוחזר לתיקון: {r.reject_reason}</p>}
@@ -77,7 +77,7 @@ export default async function HoursDetail({ params, searchParams }: {
                 </div>
               )}
               <button className="w-full flex items-center justify-center gap-2 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold min-h-12 text-base">
-                <Icon name="check" /> אישור ושליחה להנהלת החשבונות
+                <Icon name="check" /> אישור הדוח
               </button>
             </form>
           )}

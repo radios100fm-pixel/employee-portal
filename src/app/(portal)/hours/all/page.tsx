@@ -33,7 +33,7 @@ export default async function AllHours({ searchParams }: { searchParams: Promise
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold">דוחות שעות · {monthLabel(month)}</h1>
-          <p className="text-sm text-gray-500">כל דוח נשלח להנהלת החשבונות במייל, עם קובץ להדפסה, ברגע שהמנהל/ת מאשר/ת אותו.</p>
+          <p className="text-sm text-gray-500">ביום האחרון של החודש כל הדוחות נשלחים להנהלת החשבונות במייל אחד. דוח שמאושר אחר כך נשלח מיד.</p>
         </div>
         <form className="flex items-end gap-2">
           <label className="text-sm font-semibold">חודש<input type="month" name="month" defaultValue={month} className="input mt-1" /></label>

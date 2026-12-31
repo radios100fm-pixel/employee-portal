@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireProfile } from "@/lib/session";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { mailDecision, sendToFinance, submitReport } from "@/lib/hours-flow";
+import { mailDecision, sendToFinance, submitReport, waitsForMonthEnd } from "@/lib/hours-flow";
 import { inWindow, isMonth, submitProblem, type HoursReport } from "@/lib/hours";
 import { ilToday } from "@/lib/shifts";
 
@@ -66,7 +66,8 @@ export async function decideHours(form: FormData) {
       .update({ status: "approved", manager_signature: signature, manager_notes: managerNotes, decided_at: now, finance_pending: true })
       .eq("id", id).eq("manager_id", me.id).eq("status", "pending").eq("submitted_at", String(form.get("submitted_at"))).select("*").maybeSingle();
     if (data) {
-      await sendToFinance(admin, data as HoursReport);
+      // Before the month ends the report waits for the month-end hours email; the daily job sends what is left.
+      if (!(await waitsForMonthEnd(admin, data as HoursReport))) await sendToFinance(admin, data as HoursReport);
       await mailDecision(admin, data as HoursReport, true);
     }
   } else {
